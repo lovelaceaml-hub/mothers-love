@@ -67,9 +67,10 @@ describe("backend input validation", () => {
 
   it("holds explicit unsafe categories and publishes ordinary thanks", () => {
     expect(screenRecognition(base.submittedName, base.recipient, base.message).disposition).toBe("publish");
-    expect(screenRecognition(base.submittedName, base.recipient, "Please call me at 555-555-5555").categories).toContain("private_contact");
-    expect(screenRecognition(base.submittedName, base.recipient, "The hospital diagnosis was difficult").categories).toContain("health_detail");
-    expect(screenRecognition(base.submittedName, base.recipient, "Please keep this private matter between us").categories).toContain("private_disagreement");
+    expect(screenRecognition(base.submittedName, base.recipient, "Please call me at 555-555-5555").disposition).toBe("publish");
+    expect(screenRecognition(base.submittedName, base.recipient, "The hospital diagnosis was difficult").disposition).toBe("publish");
+    expect(screenRecognition(base.submittedName, base.recipient, "Please keep this private matter between us").disposition).toBe("publish");
+    expect(screenRecognition(base.submittedName, base.recipient, "What the shit").categories).toEqual(["profanity"]);
   });
 });
 

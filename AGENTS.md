@@ -94,9 +94,9 @@ Product invariants
   Names: nonblank, up to 80 graphemes, any shape, handled alike everywhere with moderation and safe
   rendering; never bring back a shape rule or shorten names to initials. Messages: up to 500
   graphemes, never truncated, clipped or ellipsized anywhere. Submitted names are admin only.
-- Normal submissions publish after checks; flagged ones and those sent during a check outage are
-  held. No AI at runtime. Children follow the same rules; detected private details are removed
-  before publishing.
+- Normal submissions publish after checks; only bad language (and a failed check) holds one for
+  review (Anthony, 2026-12-01: "just remove all of them except for bad languages"; contact, health
+  and private-matter words no longer hold). No AI at runtime. Children follow the same rules.
 - Owner and Moderator: verified individual email and password, no authenticator; only the Owner has
   access, device and permanent-delete authority; both invalidate with a reason. Privacy hides keep
   counts, invalidations reverse once, restores never double count.
