@@ -74,7 +74,7 @@ jobs:
     if: >-
       (github.event_name == 'workflow_dispatch' && !inputs.full_suite_approved && (inputs.unit_files != '' || inputs.browser_files != '')) ||
       (github.event_name == 'pull_request' && (contains(github.event.pull_request.body, 'Focused unit tests:') || contains(github.event.pull_request.body, 'Focused browser tests:')))
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       INPUT_UNIT_FILES: ${{ inputs.unit_files }}
@@ -156,7 +156,7 @@ jobs:
   full-browser:
     name: Complete browser suite (${{ matrix.shard }} of 4)
     if: github.event_name == 'workflow_dispatch' && inputs.full_suite_approved && inputs.full_suite_scope != 'unit'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
