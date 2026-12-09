@@ -250,7 +250,7 @@ export function Receipt({ status, onReset }: { status: ReceiptStatus; onReset: (
   useEffect(() => { receiptRef.current?.focus(); }, []);
 
   return (
-    <section className={`${styles.receiptCard} ${held ? styles.receiptHeld : styles.receiptPublished}`} aria-labelledby="receipt-title" data-testid="submission-receipt" ref={receiptRef} tabIndex={-1}>
+    <section className={held ? `${styles.receiptCard} ${styles.receiptHeld}` : styles.receiptCard} aria-labelledby="receipt-title" data-testid="submission-receipt" ref={receiptRef} tabIndex={-1}>
       <div className={styles.seedJourney} data-testid="seed-journey" aria-hidden="true">
         <span className={styles.seedOrbit} data-testid="seed-orbit">
           <span className={styles.seed} />
