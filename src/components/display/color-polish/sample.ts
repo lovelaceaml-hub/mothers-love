@@ -10,6 +10,7 @@ import {
   DEFAULT_DISPLAY_EFFECTS,
   DEFAULT_DISPLAY_SOUND,
   DISPLAY_EXTERNAL_URLS,
+  SUBMISSION_URL,
   type Aggregate,
   type DisplaySettings,
   type DisplayScreenId,
@@ -18,7 +19,6 @@ import { SAMPLE_GOAL, SAMPLE_RECORDS, SAMPLE_TOTALS } from './sample-fixture';
 
 const SAMPLE_NOW = Date.parse('2026-09-09T10:24:00-07:00');
 const SAMPLE_ZONE = 'America/Los_Angeles';
-const SAMPLE_SUBMISSION_URL = 'https://mothers-love.vercel.app/recognize';
 
 function sum(values: readonly number[]): number {
   return values.reduce((total, value) => total + value, 0);
@@ -152,7 +152,7 @@ export function buildColorPolishSampleSnapshot(nowMs = SAMPLE_NOW): ColorPolishS
     recognitions: SAMPLE_RECORDS.map(sampleRecord),
     aggregate: month,
     settings: sampleSettings(),
-    submissionUrl: SAMPLE_SUBMISSION_URL,
+    submissionUrl: SUBMISSION_URL,
     cursor: 'sample-color-polish-v6',
     sync: 'reset',
     arrivals: [],

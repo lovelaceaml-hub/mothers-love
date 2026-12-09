@@ -11,6 +11,7 @@ import {
 } from '@/lib/color-polish/contracts';
 import {
   DISPLAY_EXTERNAL_URLS,
+  SUBMISSION_URL,
   type Aggregate,
   type DisplayEffects,
   type DisplayPlaylistEntry,
@@ -21,7 +22,6 @@ import {
 export type { ColorPolishRendererProps, ColorPolishSnapshot } from '@/lib/color-polish/contracts';
 
 const RENDERER_URL = '/color-polish/renderer.html';
-const RECOGNIZE_URL = 'https://mothers-love.vercel.app/recognize';
 const PREVIEW_BUILD = process.env.COLOR_POLISH_PREVIEW_BUILD === 'true';
 // The single preview-build gate. Exported so the display host can read the same
 // value instead of testing the environment variable a second time.
@@ -256,7 +256,7 @@ function createNonce(): string {
 }
 
 function buildQrDataUrl(url: string): Promise<string | null> {
-  if (url !== RECOGNIZE_URL) return Promise.resolve(null);
+  if (url !== SUBMISSION_URL) return Promise.resolve(null);
   return QRCode.toDataURL(QR_TARGET_URL, { margin: 1, width: 180, color: { dark: '#303342', light: '#fffdf6' } })
     .then((value) => value.startsWith('data:image/png;base64,') ? value : null)
     .catch(() => null);

@@ -9,7 +9,7 @@ import {
   type ColorPolishScene,
   type ColorPolishSnapshot,
 } from "@/lib/color-polish/contracts";
-import type { Aggregate } from "@/lib/contracts";
+import { SUBMISSION_URL, type Aggregate } from "@/lib/contracts";
 import { endOfLosAngelesWeek, isoDateInLosAngeles, isIsoDate, startOfLosAngelesMonth, startOfLosAngelesWeek } from "./time";
 import { guardedPublicDisplayRead } from "./public-display-read";
 import { projectPublicDisplaySnapshot } from "./public-display";
@@ -29,7 +29,6 @@ const MAX_CALENDAR_DAYS = 31;
 const MIN_PRESENTATION_DURATION_SECONDS = 12;
 const MAX_PRESENTATION_DURATION_SECONDS = 180;
 const COLOR_POLISH_OPERATION_DEADLINE_MS = 8_000;
-const COLOR_POLISH_SUBMISSION_URL = "https://mothers-love.vercel.app/recognize";
 const AGGREGATE_KEYS = ["periodStart", "periodEnd", "recognitions", "expressionCounts", "expressionTotal", "revision"] as const;
 const PRESENTATION_KEYS = ["version", "enabled", "playlist"] as const;
 const PRESENTATION_ITEM_KEYS = ["id", "enabled", "durationSeconds"] as const;
@@ -226,7 +225,7 @@ export function projectColorPolishSnapshot(value: unknown): ColorPolishSnapshot 
   if (!isPlainRecord(value) || value.ok !== true) return null;
   const base = projectPublicDisplaySnapshot(value);
   if (!base) return null;
-  if (base.submissionUrl !== COLOR_POLISH_SUBMISSION_URL) return null;
+  if (base.submissionUrl !== SUBMISSION_URL) return null;
   const serverTimeMs = parseTimestamp(base.serverTime);
   if (serverTimeMs === null) return null;
   const presentation = projectPresentation(value.presentation);

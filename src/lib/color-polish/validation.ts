@@ -8,13 +8,13 @@ import {
 } from './contracts';
 import {
   DISPLAY_EXTERNAL_URLS,
+  SUBMISSION_URL,
   type Aggregate,
   type DisplaySettings,
   type Recognition,
 } from '@/lib/contracts';
 import { UUID_PATTERN } from '@/lib/uuid';
 
-const SUBMISSION_URL = 'https://mothers-love.vercel.app/recognize';
 const MAX_RECOGNITIONS = 1_000;
 const MAX_DAYS = 31;
 
@@ -169,5 +169,3 @@ export function validateColorPolishPresentationChanges(value: unknown): ColorPol
   const projected = presentation({ version: COLOR_POLISH_VERSION, enabled: true, playlist: value.playlist }, false);
   return projected?.playlist ?? null;
 }
-
-export { SUBMISSION_URL as COLOR_POLISH_SUBMISSION_URL };

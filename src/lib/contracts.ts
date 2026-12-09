@@ -103,6 +103,9 @@ export type DisplaySound = {
   milestoneChime: boolean;
 };
 
+/** The public form the TV QR codes point to; the TV only accepts this exact address. */
+export const SUBMISSION_URL = "https://mothers-love.vercel.app/recognize";
+
 export const DISPLAY_EXTERNAL_URLS = {
   dailyPractice: "https://heavenlymotherslove.org/en/checklist",
   peacePromise: "https://heavenlymotherslove.org/en/signature",
