@@ -1,19 +1,3 @@
-.insights {
-  --insight-ink: #303342;
-  --insight-muted: #6b6f7b;
-  --insight-paper: rgba(255, 253, 246, 0.92);
-  --insight-shadow: 0 24px 70px rgba(65, 55, 35, 0.14);
-  position: relative;
-  width: 100%;
-  height: 100%;
-  color: var(--insight-ink);
-  isolation: isolate;
-}
-
-.insights * {
-  box-sizing: border-box;
-}
-
 .screen {
   position: relative;
   display: flex;
@@ -307,107 +291,6 @@
     linear-gradient(145deg, rgba(255, 246, 220, 0.96), rgba(255, 253, 246, 0.94));
 }
 
-.expressionLayout {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.38fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(18px, 4vw, 90px);
-  min-height: 0;
-  height: 100%;
-  margin-top: clamp(18px, 2vw, 42px);
-}
-
-.expressionWave {
-  display: grid;
-  gap: clamp(7px, 0.55vw, 14px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.waveBar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: clamp(25px, 3.2vh, 54px);
-  overflow: hidden;
-  padding: 0 clamp(10px, 1vw, 20px);
-  border-radius: 999px;
-  background: var(--wave-color);
-  box-shadow: 0 7px 18px rgba(65, 55, 35, 0.08);
-  animation: waveOpen 740ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--wave-index) * 78ms);
-  transform-origin: left center;
-}
-
-.waveBar::after {
-  position: absolute;
-  right: 9%;
-  width: 36%;
-  height: 160%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50%;
-  content: '';
-  transform: rotate(-22deg);
-}
-
-.waveNumber {
-  color: var(--insight-ink);
-  font-size: clamp(10px, 0.72vw, 18px);
-  font-weight: 950;
-}
-
-.waveCaption {
-  margin-left: auto;
-  color: rgba(48, 51, 66, 0.64);
-  font-size: clamp(9px, 0.58vw, 14px);
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.flowerWheel {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-areas:
-    'one two three'
-    'eight nine four'
-    'seven six five';
-  gap: clamp(10px, 1.1vw, 24px);
-  min-height: 0;
-  height: 100%;
-  margin: 0;
-  padding: clamp(10px, 1.5vw, 28px);
-  list-style: none;
-}
-
-.flowerWheel::before {
-  position: absolute;
-  z-index: 0;
-  inset: 16%;
-  border: 1px solid rgba(255, 142, 134, 0.3);
-  border-radius: 50%;
-  content: '';
-  pointer-events: none;
-}
-
-.flowerWheel > li {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-}
-
-.flowerWheel > li:nth-child(1) { grid-area: one; }
-.flowerWheel > li:nth-child(2) { grid-area: two; }
-.flowerWheel > li:nth-child(3) { grid-area: three; }
-.flowerWheel > li:nth-child(4) { grid-area: four; }
-.flowerWheel > li:nth-child(5) { grid-area: five; }
-.flowerWheel > li:nth-child(6) { grid-area: six; }
-.flowerWheel > li:nth-child(7) { grid-area: seven; }
-.flowerWheel > li:nth-child(8) { grid-area: eight; }
-.flowerWheel > li:nth-child(9) { grid-area: nine; }
-
 .flowerCard {
   position: relative;
   display: flex;
@@ -651,22 +534,6 @@
   animation-delay: -3s;
 }
 
-.heartBubble {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(80px, 10vw, 210px);
-  aspect-ratio: 1;
-  border: clamp(4px, 0.35vw, 8px) solid rgba(255, 255, 255, 0.85);
-  border-radius: 50%;
-  background: var(--heart-color);
-  color: #482236;
-  font-size: clamp(43px, 5vw, 110px);
-  box-shadow: 0 22px 45px rgba(65, 55, 35, 0.16);
-  animation: heartToRibbon 1100ms 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
 .heartRibbon {
   position: relative;
   z-index: 1;
@@ -778,11 +645,6 @@
   to { opacity: 1; transform: translateX(0) scaleX(1); }
 }
 
-@keyframes waveOpen {
-  from { opacity: 0; transform: translateX(-40px) scaleX(0.35); }
-  to { opacity: 1; transform: translateX(0) scaleX(1); }
-}
-
 @keyframes flowerBloom {
   from { opacity: 0; transform: translateY(28px) scale(0.72) rotate(-5deg); }
   to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
@@ -790,11 +652,6 @@
 
 @keyframes bubbleArrive {
   from { opacity: 0; transform: translateY(22px) scale(0.8); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes heartToRibbon {
-  from { opacity: 0; transform: translateY(18px) scale(0.58); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -816,27 +673,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .expressionLayout,
   .connectedLayout {
     grid-template-columns: 1fr;
     height: auto;
-  }
-
-  .expressionWave {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .waveBar {
-    min-height: 34px;
-  }
-
-  .flowerWheel {
-    height: auto;
-    grid-template-areas: initial;
-  }
-
-  .flowerWheel > li {
-    grid-area: auto;
   }
 
   .connectedList {
@@ -854,8 +693,6 @@
   }
 
   .ribbonList,
-  .expressionWave,
-  .flowerWheel,
   .connectedList {
     grid-template-columns: 1fr;
   }
@@ -871,10 +708,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ribbon,
-  .waveBar,
   .flowerCard,
   .connectedBubble,
-  .heartBubble,
   .heartRibbon {
     animation: none;
     transform: none;
@@ -1619,9 +1454,6 @@
 .expressionCards .flowerPhrase { margin-top: 8px; }
 .heartReveal { border-radius: 32px; }
 .heartRibbonStage { width: min(100%, 26vh); }
-
-/* Mother’s Love analytics/showcase color polish. Structure and story timing are unchanged. */
-.insights { --insight-ink:#34463F; --insight-muted:#687567; --insight-paper:rgb(255 253 246 / 93%); --insight-shadow:0 25px 72px rgb(65 55 35 / 14%),0 0 34px rgb(167 211 247 / 11%); }
 .screen { background:radial-gradient(circle at 10% 8%,rgb(167 211 247 / 34%),transparent 29%),radial-gradient(circle at 85% 12%,rgb(255 224 131 / 32%),transparent 28%),radial-gradient(circle at 90% 86%,rgb(255 139 167 / 18%),transparent 29%),radial-gradient(circle at 10% 88%,rgb(183 224 136 / 17%),transparent 29%),linear-gradient(135deg,rgb(255 249 234 / 94%),rgb(255 253 248 / 96%)); }
 .impactScreen { --insight-title-glow:rgb(255 139 167 / 50%); --insight-title-sparkle:#FFE083; }
 .expressionsScreen { --insight-title-glow:rgb(167 211 247 / 48%); --insight-title-sparkle:#E6B83F; }

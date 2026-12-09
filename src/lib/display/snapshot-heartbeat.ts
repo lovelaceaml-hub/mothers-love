@@ -1,4 +1,5 @@
-import { CONTENT_TAG_PATTERN, parseContentEtag } from "@/lib/etag";
+import type { DisplaySnapshot } from "@/lib/contracts";
+import { parseContentEtag } from "@/lib/etag";
 
 export type DisplaySnapshotHeartbeat = {
   unchanged: true;
@@ -17,6 +18,17 @@ export function parseDisplaySnapshotEtag(value: string | null): string | null {
   return parseContentEtag(value);
 }
 
-export function matchesDisplaySnapshotEtag(value: string | null, expected: string | null): boolean {
-  return expected !== null && CONTENT_TAG_PATTERN.test(expected) && parseContentEtag(value) === expected;
+/**
+ * The fields the fallback TV view reads before anything else. A response body without them
+ * is a failed read (the TV marks itself stale), never a snapshot.
+ */
+export function isDisplaySnapshot(value: unknown): value is DisplaySnapshot {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const candidate = value as Partial<Record<keyof DisplaySnapshot, unknown>>;
+  const aggregate = candidate.aggregate as Record<string, unknown> | null | undefined;
+  return typeof candidate.serverTime === "string"
+    && Array.isArray(candidate.recognitions)
+    && Boolean(candidate.settings) && typeof candidate.settings === "object"
+    && Boolean(aggregate) && typeof aggregate === "object"
+    && typeof aggregate?.periodStart === "string" && Array.isArray(aggregate?.expressionCounts);
 }

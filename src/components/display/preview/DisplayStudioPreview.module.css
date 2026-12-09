@@ -14,7 +14,6 @@
 .header,
 .controlHeader,
 .canvasHeader,
-.canvasMeta,
 .playbackControls,
 .stageDetails {
   display: flex;
@@ -237,101 +236,6 @@
   transition: none !important;
 }
 
-.featureScreen {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-  padding: clamp(22px, 4vw, 64px);
-  border-radius: clamp(22px, 3vw, 48px);
-  background:
-    radial-gradient(circle at 12% 12%, rgba(255, 216, 106, 0.35), transparent 26%),
-    linear-gradient(140deg, #fff6dc, #fffdf6 58%, #f7efff);
-  color: #303342;
-}
-
-.featureScreen::before,
-.featureScreen::after {
-  position: absolute;
-  border-radius: 50%;
-  content: '';
-  pointer-events: none;
-}
-
-.featureScreen::before {
-  top: -18%;
-  right: -5%;
-  width: 34%;
-  aspect-ratio: 1;
-  background: rgba(255, 142, 134, 0.2);
-}
-
-.featureScreen::after {
-  bottom: -20%;
-  left: 16%;
-  width: 28%;
-  aspect-ratio: 1;
-  background: rgba(157, 217, 159, 0.2);
-}
-
-.featureHeader {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.featureHeader p,
-.featureHeader h2 {
-  margin: 0;
-}
-
-.featureHeader p {
-  color: #a83f42;
-  font-size: clamp(9px, 0.72vw, 16px);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.featureHeader h2 {
-  margin-top: 7px;
-  color: #693b53;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(25px, 3vw, 62px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.featureHeader span {
-  padding: 7px 10px;
-  border-radius: 999px;
-  background: rgba(255, 253, 246, 0.76);
-  color: #6b6f7b;
-  font-size: clamp(9px, 0.68vw, 14px);
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.featureCard {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  min-height: 0;
-  place-items: center;
-  padding: clamp(6px, 1.5vw, 22px);
-}
-
-.featureCard > * {
-  width: min(76%, 760px);
-  height: min(78%, 470px);
-}
-
 .emptyStage {
   display: grid;
   place-content: center;
@@ -359,7 +263,6 @@
   margin: 0 auto;
 }
 
-.focusRing:focus-visible,
 .sourceButton:focus-visible,
 .sourceButtonActive:focus-visible,
 .controlButton:focus-visible,
@@ -377,17 +280,12 @@
   .header,
   .controlHeader,
   .canvasHeader,
-  .canvasMeta,
   .stageDetails {
     display: grid;
   }
 
   .screenTab {
     flex: 1 1 130px;
-  }
-
-  .featureHeader h2 {
-    font-size: clamp(21px, 6vw, 38px);
   }
 }
 

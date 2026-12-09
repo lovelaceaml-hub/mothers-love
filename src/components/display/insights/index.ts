@@ -1,10 +1,7 @@
 export {
-  DisplayInsights,
   MonthlyImpact,
   NineExpressions,
   SharedExpression,
-  type DisplayInsightScreen,
-  type DisplayInsightsProps,
   type InsightMotionProps,
   type MonthlyImpactProps,
   type NineExpressionsProps,

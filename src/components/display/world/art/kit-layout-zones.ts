@@ -2,7 +2,6 @@
 import {
   type KitPlacement,
   type ZoneLayout,
-  type KitBox,
   KIT_BOUNDS,
   STAIR,
   PAVILION,

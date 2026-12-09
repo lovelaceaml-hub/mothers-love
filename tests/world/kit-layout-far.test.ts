@@ -672,7 +672,6 @@ describe("corridors: lantern posts", () => {
 describe("corridors: sky lanes", () => {
   const clouds = corridorClouds();
   const cloudBox = assetBox("nature.cloud-c");
-  const deckSamples = corridorBridges().flatMap(bridge => bridgeCurve(bridge).getSpacedPoints(24).map(point => ({ bridge: `${bridge.from}>${bridge.to}`, point })));
 
   it("dresses the two fast legs with six and eight soft clouds at flight height, beside the line, their tops above it", () => {
     expect(SKY_LANES.map(lane => `${lane.from}>${lane.to}`)).toEqual(["practice>calendar", "milestone>live-feed"]);

@@ -1,27 +1,20 @@
 'use client';
 
-import { useMemo, useState, useRef, useEffect, type CSSProperties } from 'react';
+import { useMemo, useRef, useEffect, type CSSProperties } from 'react';
 
 import { EXPRESSIONS, expressionById } from '@/lib/catalog';
 
 import {
   adaptGardenDecoration,
-  arrivalModeFor,
   detailTierFor,
   entryTreatmentFor,
   GARDEN_POOL_CAP,
   isNewestGardenCard,
-  nextCollectiveMilestone,
   newestGardenId,
-  resolveGardenAmount,
   selectFairGarden,
-  splitGardenMessage,
-  type GardenAggregate,
   type GardenDecoration,
   type GardenDecorationLevel,
   type GardenEntryTreatment,
-  type GardenPoolState,
-  type GardenReconnectMemory,
   type GardenRecognition,
 } from './model';
 
@@ -196,7 +189,6 @@ export function GardenCard({
 export interface GardenSceneProps {
   records: readonly GardenRecognition[];
   amount?: 'all-active' | number;
-  pool?: GardenPoolState;
   nowMs?: number;
   introducedAt?: Record<string, number>;
   decoration?: GardenDecorationLevel;
@@ -210,7 +202,6 @@ export interface GardenSceneProps {
 export function GardenScene({
   records,
   amount = 'all-active',
-  pool,
   nowMs = 0,
   introducedAt,
   decoration = 'full',
@@ -220,15 +211,7 @@ export function GardenScene({
   reducedMotion = false,
   className,
 }: GardenSceneProps) {
-  const visibleRecords = useMemo(() => {
-    const boundedCount = resolveGardenAmount(amount, records.length);
-    if (!pool?.activeIds.length) return selectFairGarden(records, amount, pool?.presentationHistory);
-    const byId = new Map(records.map((record) => [record.id, record]));
-    const retained = pool.activeIds.map((id) => byId.get(id)).filter((record): record is GardenRecognition => Boolean(record));
-    return retained.length >= boundedCount
-      ? retained.slice(0, boundedCount)
-      : retained.concat(selectFairGarden(records, amount, pool.presentationHistory).filter((record) => !pool.activeIds.includes(record.id))).slice(0, boundedCount);
-  }, [amount, pool, records]);
+  const visibleRecords = useMemo(() => selectFairGarden(records, amount), [amount, records]);
   const effects = adaptGardenDecoration(decoration, requestedDecoration);
   const newestId = newestGardenId(visibleRecords);
   const timing = tempoTiming(tempo);
@@ -283,7 +266,7 @@ export function GardenScene({
                 index={index}
                 nowMs={nowMs}
                 introducedAtMs={introducedAt?.[record.id]}
-                treatment={entryTreatmentFor(index, pool?.rotation ?? 0)}
+                treatment={entryTreatmentFor(index)}
                 tempo={tempo}
                 reducedMotion={reducedMotion}
                 showTrail={effects.trails}
@@ -310,129 +293,5 @@ export function WaitingBudsScene({ reducedMotion = false, className }: WaitingBu
       <h2>The garden is ready.</h2>
       <p>Share a recognition to help a new expression of love arrive.</p>
     </div>
-  );
-}
-
-export const GardenEmptyScene = WaitingBudsScene;
-
-export interface GardenArrivalSceneProps {
-  arrivals: readonly GardenRecognition[];
-  rotation?: number;
-  reducedMotion?: boolean;
-  className?: string;
-}
-
-export function GardenArrivalScene({ arrivals, rotation = 0, reducedMotion = false, className }: GardenArrivalSceneProps) {
-  const mode = arrivalModeFor(arrivals.length);
-  const boundedArrivals = arrivals.slice(0, 12);
-  if (mode === 'grouped') {
-    return (
-      <section className={`${styles.arrival}${safeClassName(className)} ${reducedMotion ? styles.reducedMotion : ''}`} aria-live="polite" data-testid="garden-arrival" data-arrival-mode="grouped" data-arrival-count={arrivals.length}>
-        <div className={styles.groupedArrival}>
-          <span className={styles.groupedBadge}>A group is growing</span>
-          <h2>{arrivals.length} new recognitions are growing together.</h2>
-          <p>The garden will make room for each one in a fair readable rotation.</p>
-          <div className={styles.arrivalCards} aria-label="New recognition recipients">
-            {boundedArrivals.slice(0, 6).map((record, index) => <ArrivalCard key={record.id} record={record} index={index} treatment={entryTreatmentFor(index, rotation)} />)}
-          </div>
-        </div>
-      </section>
-    );
-  }
-  return (
-    <section className={`${styles.arrival}${safeClassName(className)} ${reducedMotion ? styles.reducedMotion : ''}`} aria-live="polite" data-testid="garden-arrival" data-arrival-mode="individual" data-arrival-count={arrivals.length}>
-      <div>
-        <span className={styles.groupedBadge}>A new recognition is growing</span>
-        <h2>Welcome a new expression of love.</h2>
-        <div className={styles.arrivalCards} aria-label="New recognitions">
-          {boundedArrivals.map((record, index) => <ArrivalCard key={record.id} record={record} index={index} treatment={entryTreatmentFor(index, rotation)} />)}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ArrivalCard({ record, index, treatment }: { record: GardenRecognition; index: number; treatment: GardenEntryTreatment }) {
-  return (
-    <article className={`${styles.arrivalCard} ${styles[`entry${treatment[0].toUpperCase()}${treatment.slice(1)}`]}`} style={{ '--garden-accent': primaryColor(record), '--arrival-delay': `${index * 90}ms` } as CSSProperties} data-testid="garden-arrival-card" data-entry-treatment={treatment}>
-      <strong>{record.recipient}</strong>
-      <small>{record.expressionIds.length} expressions selected</small>
-    </article>
-  );
-}
-
-export interface GardenMessageReaderProps {
-  message: string;
-  recipient?: string;
-  pageIndex?: number;
-  onPageChange?: (pageIndex: number, pageCount: number) => void;
-  reducedMotion?: boolean;
-  className?: string;
-}
-
-export function GardenMessageReader({ message, recipient, pageIndex, onPageChange, reducedMotion = false, className }: GardenMessageReaderProps) {
-  const pages = useMemo(() => splitGardenMessage(message), [message]);
-  const [internalState, setInternalState] = useState(() => ({ message, page: 0 }));
-  const controlled = pageIndex !== undefined;
-  const internalPage = internalState.message === message ? internalState.page : 0;
-  const currentPage = Math.min(Math.max(0, controlled ? pageIndex : internalPage), pages.length - 1);
-
-  const changePage = (nextPage: number) => {
-    const safePage = Math.min(Math.max(0, nextPage), pages.length - 1);
-    if (!controlled) setInternalState({ message, page: safePage });
-    onPageChange?.(safePage, pages.length);
-  };
-
-  return (
-    <section className={`${styles.messageReader}${safeClassName(className)} ${reducedMotion ? styles.reducedMotion : ''}`} data-testid="garden-message-reader" data-page-index={currentPage} data-page-count={pages.length} aria-label={recipient ? `Full message for ${recipient}` : 'Full recognition message'}>
-      <p className={styles.readerEyebrow}>FULL RECOGNITION</p>
-      {recipient ? <h2 className={styles.readerRecipient}>Thank you, {recipient}.</h2> : null}
-      <p className={styles.readerMessage} aria-live="polite">{pages[currentPage]}</p>
-      {pages.length > 1 ? (
-        <div className={styles.readerControls}>
-          <button type="button" onClick={() => changePage(currentPage - 1)} disabled={currentPage === 0}>Previous</button>
-          <span className={styles.readerLabel}>Reading {currentPage + 1} of {pages.length}</span>
-          <button type="button" onClick={() => changePage(currentPage + 1)} disabled={currentPage === pages.length - 1}>Next</button>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
-export interface GardenMilestoneSceneProps {
-  aggregate: GardenAggregate;
-  approvalTotal?: number;
-  celebrated?: readonly number[];
-  reducedMotion?: boolean;
-  className?: string;
-}
-
-export function GardenMilestoneScene({ aggregate, approvalTotal = aggregate.recognitions, celebrated = [], reducedMotion = false, className }: GardenMilestoneSceneProps) {
-  const milestone = nextCollectiveMilestone(approvalTotal, celebrated);
-  if (milestone === null) return null;
-  return (
-    <section className={`${styles.milestone}${safeClassName(className)} ${reducedMotion ? styles.reducedMotion : ''}`} aria-live="polite" data-testid="garden-milestone" data-milestone={milestone}>
-      <span className={styles.milestoneFlower} aria-hidden="true" />
-      <p className={styles.readerEyebrow}>A SHARED MILESTONE</p>
-      <h2>{milestone} recognitions have grown together.</h2>
-      <p>{aggregate.expressionTotal} expressions of Mother&apos;s Love are making room for peace.</p>
-    </section>
-  );
-}
-
-export interface GardenReconnectNoticeProps {
-  memory: GardenReconnectMemory;
-  className?: string;
-}
-
-export function GardenReconnectNotice({ memory, className }: GardenReconnectNoticeProps) {
-  if (memory.status === 'connected') return null;
-  const retained = memory.records.length > 0;
-  return (
-    <aside className={`${styles.groupedArrival}${safeClassName(className)}`} data-testid="garden-reconnect" data-reconnect-status={memory.status} aria-live="polite">
-      <span className={styles.groupedBadge}>{memory.status === 'reconnecting' ? 'Checking the connection' : 'Display safety mode'}</span>
-      <h2>{retained ? 'The garden is holding its last safe view.' : 'Messages are hidden for now.'}</h2>
-      <p>{retained ? 'The current public view remains in memory while the connection is checked.' : 'The garden will return when a safe public view is available.'}</p>
-    </aside>
   );
 }

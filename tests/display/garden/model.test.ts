@@ -4,23 +4,13 @@ import { describe, expect, it } from 'vitest';
 
 import {
   adaptGardenDecoration,
-  arrivalModeFor,
-  createGardenPoolState,
-  createGardenReconnectMemory,
   detailTierFor,
   entryTreatmentFor,
   fairGardenOrder,
   GardenCard,
-  gardenReconnectUnavailable,
-  gardenReconnectSucceeded,
   isNewestGardenCard,
-  milestoneThresholdsThrough,
-  nextCollectiveMilestone,
-  reconcileGardenPool,
   resolveGardenAmount,
-  rotateGardenPool,
   selectFairGarden,
-  splitGardenMessage,
   type GardenRecognition,
 } from '@/components/display/garden';
 
@@ -47,19 +37,11 @@ describe('Garden model', () => {
     expect(resolveGardenAmount(5, 2)).toBe(2);
   });
 
-  it('uses least-presented records first and preserves valid pool cards while filling slots', () => {
+  it('uses least-presented records first, then the newest', () => {
     const records = [record('one', 'one', 1), record('two', 'two', 2), record('three', 'three', 3), record('four', 'four', 4)];
     const order = fairGardenOrder(records, { one: 4, two: 0, three: 0, four: 3 });
     expect(order.map((item) => item.id)).toEqual(['three', 'two', 'four', 'one']);
-
-    const first = rotateGardenPool(createGardenPoolState(), records, 2, origin);
-    expect(first.activeIds).toEqual(['four', 'three']);
-    const second = rotateGardenPool(first, records, 2, origin + 1_000);
-    expect(second.activeIds).toEqual(['two', 'one']);
-
-    const reconciled = reconcileGardenPool(second, [...records, record('five', 'five', 5)], 3);
-    expect(reconciled.activeIds).toEqual(['two', 'one', 'five']);
-    expect(reconciled.activeIds.length).toBeLessThanOrEqual(12);
+    expect(fairGardenOrder(records).map((item) => item.id)).toEqual(['four', 'three', 'two', 'one']);
   });
 
   it('provides detail tiers and enlarges only the newest card for eight seconds', () => {
@@ -85,19 +67,6 @@ describe('Garden model', () => {
     expect(entryTreatmentFor(0, 1)).toBe('ribbon');
   });
 
-  it('groups ten or more arrivals and keeps smaller bursts individual', () => {
-    expect(arrivalModeFor(9)).toBe('individual');
-    expect(arrivalModeFor(10)).toBe('grouped');
-    expect(arrivalModeFor(100)).toBe('grouped');
-  });
-
-  it('emits a collective flower threshold every 25 approvals', () => {
-    expect(milestoneThresholdsThrough(74)).toEqual([25, 50]);
-    expect(nextCollectiveMilestone(24)).toBeNull();
-    expect(nextCollectiveMilestone(25)).toBe(25);
-    expect(nextCollectiveMilestone(75, [25, 50])).toBe(75);
-  });
-
   it('reduces sparkles before background while preserving content effects', () => {
     const full = { sparkles: true, background: true, trails: true, constellations: true } as const;
     expect(adaptGardenDecoration('full', full)).toEqual(full);
@@ -105,35 +74,11 @@ describe('Garden model', () => {
     expect(adaptGardenDecoration('minimal', full)).toEqual({ sparkles: false, background: false, trails: true, constellations: true });
   });
 
-  it('keeps long messages verbatim across grapheme-safe pages', () => {
-    const message = `🙂 ${'word '.repeat(90)}\nA second line.`;
-    const pages = splitGardenMessage(message, 40, 7);
-    expect(pages.length).toBeGreaterThan(1);
-    expect(pages.join('')).toBe(message);
-    expect(pages.join('').includes('🙂')).toBe(true);
-  });
-
   it('renders the complete recognition message in a bounded Garden card', () => {
     const message = `🙂 ${'word '.repeat(90)}A final sentence that must remain complete.`;
     const markup = renderToStaticMarkup(createElement(GardenCard, { record: record('full-message', message) }));
     expect(markup).toContain(message);
     expect(markup).toContain('data-message-complete="true"');
-  });
-
-  it('keeps reconnect content in RAM during grace and clears it after grace', () => {
-    const records = [record('one')];
-    const memory = createGardenReconnectMemory(records, origin);
-    const reconnecting = gardenReconnectUnavailable(memory, origin + 59_999);
-    expect(reconnecting.status).toBe('reconnecting');
-    expect(reconnecting.records).toEqual(records);
-
-    const cleared = gardenReconnectUnavailable(reconnecting, origin + 60_000);
-    expect(cleared.status).toBe('offline-safe');
-    expect(cleared.records).toEqual([]);
-
-    const recovered = gardenReconnectSucceeded(cleared, records, origin + 61_000);
-    expect(recovered.status).toBe('connected');
-    expect(recovered.records).toEqual(records);
   });
 
   it('does not include private recognition fields in the Garden projection', async () => {

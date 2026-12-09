@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 
-import { EXPRESSIONS, TAGLINE, TITLE } from '@/lib/catalog';
+import { CAMPAIGN_TAGLINE, CAMPAIGN_TITLE, EXPRESSIONS } from '@/lib/catalog';
 import type { DisplaySnapshot, Recognition } from '@/lib/contracts';
 import { api, ApiClientError } from '@/lib/client-api';
-import { parseDisplaySnapshotEtag, projectDisplaySnapshotHeartbeat } from '@/lib/display/snapshot-heartbeat';
+import { isDisplaySnapshot, parseDisplaySnapshotEtag, projectDisplaySnapshotHeartbeat } from '@/lib/display/snapshot-heartbeat';
 import { startVisiblePoll } from '@/lib/visible-poll';
 import { createPollingState, pollingMode, snapshotFreshnessRequired } from '@/lib/polling-schedule';
 import { fetchReactionCounts, type ReactionItem } from '@/components/feed/PublicFeedProvider';
@@ -984,7 +984,7 @@ function Shell({ children, snapshot, nowServerMs, nowMs, queueCount, arrival, fe
     <main className={`${styles.display} ${stale ? styles.stale : ''} ${lowActivity ? styles.lowActivity : ''}`} data-testid="display-v6">
       <div className={styles.background} aria-hidden="true"><span /><i /><b /></div>
       <header className={styles.header}>
-        <div><h1>{TITLE}</h1><p>{TAGLINE}</p></div>
+        <div><h1>{CAMPAIGN_TITLE}</h1><p>{CAMPAIGN_TAGLINE}</p></div>
         <div className={styles.headerRight}>
           <span className={styles.likesPill}>♡ <strong>{reactionTotal}</strong> visible hearts</span>
           <div><strong>{formatHeaderDate(nowServerMs)}</strong><small>{stale ? 'RECONNECTING · LAST VERIFIED DATA' : pollingMode(nowMs) !== 'fast' ? 'LAST VERIFIED DATA · SCHEDULED UPDATES' : 'LIVE TV DISPLAY'}</small></div>
@@ -1109,7 +1109,8 @@ export function V6DisplayExperience({ verifiedSnapshot, verifiedNowMs }: { verif
         setUnavailable(false);
         return;
       }
-      acceptSnapshot(payload as DisplaySnapshot, responseTag);
+      if (!isDisplaySnapshot(payload)) throw new Error('Display snapshot response was not a snapshot.');
+      acceptSnapshot(payload, responseTag);
     } catch {
       if (timedOut || !controller.signal.aborted) setStale(true);
     } finally {

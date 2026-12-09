@@ -12,11 +12,11 @@ import type { KitAssetId } from "./kit-manifest";
 import {
   NEIGHBOR_PEOPLE, NEIGHBOR_CAST, NEIGHBOR_FACTS, NEIGHBOR_SCALE, NEIGHBOR_CARD, CARD_HEIGHT,
   NEIGHBOR_VISIBLE_PAIRS, neighborViewDistance, NEIGHBOR_HERO_DISTANCE, NEIGHBOR_HEART_HEIGHT,
-  NEIGHBOR_HEART_FORWARD, type NeighborStage, NEIGHBOR_PORTRAIT_ASPECT, NEIGHBOR_STAGES,
+  NEIGHBOR_HEART_FORWARD, NEIGHBOR_PORTRAIT_ASPECT, NEIGHBOR_STAGES,
   castNeighbor, smooth, neighborPlacement, neighborBeatLength, neighborWeights,
 } from "./kit-neighbor-cast";
 import {
-  neighborMaterial, type NeighborRig, mergeNeighborRig, cloneRig, type CardContext,
+  neighborMaterial, mergeNeighborRig, cloneRig, type CardContext,
   paintNeighborCard, cardCanvas,
 } from "./kit-neighbor-rig";
 import {
