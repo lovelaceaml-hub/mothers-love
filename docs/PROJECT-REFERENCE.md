@@ -77,7 +77,7 @@ How the app is built and the rules for changing it. The product rules are in [CO
 
 ## Checks
 
-- Use Node 24 and run `npm` and `npx` with `npm_config_cache=/tmp/npm-cache`. `npm ci`, then the checks tied to the change: `npm run typecheck`, `npx eslint src`, `npm run build`, the touched unit files with `npx vitest run <files>` and browser files with `npx playwright test <files>`.
+- Use Node 24 and run `npm` and `npx` with `npm_config_cache=/tmp/npm-cache`. `npm ci`, then the checks tied to the change: `npm run typecheck`, `npm run lint` (the whole repo, zero problems since 2026-12-09; CI lints `src`), `npm run build`, the touched unit files with `npx vitest run <files>` and browser files with `npx playwright test <files>`.
 - Complete suites (`npm test`, `npm run test:e2e`) run only with Anthony's explicit approval for that run. In GitHub Actions, `.github/workflows/checks.yml` runs types, lint and a build on every pull request into `main`; a pull request may name its test files on lines starting `Focused unit tests:` or `Focused browser tests:`; complete suites need a manual dispatch with `full_suite_approved`.
 - Browser tests use fictional records and mocked APIs, never production. `parkedInCloud(...)` in `tests/cloud-parked.ts` skips journeys that fail only on the GitHub runner, each with its reason.
 - Many journeys wait for a refresh on the real clock and pass only inside a fast window. A spec that waits for a refresh installs a clock inside a fast window, as `tests/feed/feed.spec.ts` does.

@@ -15,7 +15,7 @@ None. Every plan up to 35 is finished; the next new plan takes 36 (`docs/PLAN-36
 
 ## Check your work
 
-- Node 24; run `npm` and `npx` with `npm_config_cache=/tmp/npm-cache`. Checks tied to the change: `npm run typecheck`, `npx eslint src`, `npm run build`, and the touched test files. Complete suites (`npm test`, `npm run test:e2e`) need Anthony's explicit approval for that run.
+- Node 24; run `npm` and `npx` with `npm_config_cache=/tmp/npm-cache`. Checks tied to the change: `npm run typecheck`, `npm run lint` (zero problems since 2026-12-09), `npm run build`, and the touched test files. Complete suites (`npm test`, `npm run test:e2e`) need Anthony's explicit approval for that run.
 - Browser journeys that wait for a refresh pass only inside the Pacific fast windows unless they install a clock (see `docs/PROJECT-REFERENCE.md`, Checks). The default test browser has no WebGL 2; `tests/color-polish-scenes/peace-in-practice-heart3d.spec.ts` requests software WebGL.
 - Use isolated synthetic records for local and deployed smoke tests. Report browser verification separately from physical TV or phone checks.
 
