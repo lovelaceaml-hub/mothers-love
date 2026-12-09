@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Recognition } from '@/lib/contracts';
-import { V6_SCENES, fieldSlots, splitMessage } from '@/components/display/V6DisplayExperience';
+import { V6_SCENES, fieldSlots, splitMessage } from './V6DisplayExperience';
 
 function recognition(id: string, message = 'Thank you for your kindness.'): Recognition {
   return {

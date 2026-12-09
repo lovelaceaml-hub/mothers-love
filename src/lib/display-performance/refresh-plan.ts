@@ -69,3 +69,5 @@ export function planDisplayRefresh(input: RefreshPlanInput): RefreshPlan {
   if (delayMs === 0) return { shouldRefresh: true, reason: "interval", delayMs, nextDueAtMs };
   return { shouldRefresh: false, reason: "not-due", delayMs, nextDueAtMs };
 }
+
+export const getDisplayRefreshPlan = planDisplayRefresh;

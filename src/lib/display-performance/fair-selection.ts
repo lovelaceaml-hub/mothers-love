@@ -101,3 +101,5 @@ export function recordFairSelection(
   for (const id of selectedIds) next[id] = presentedAt;
   return next;
 }
+
+export const selectFairRotation = selectFair;

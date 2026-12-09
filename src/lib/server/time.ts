@@ -1,4 +1,5 @@
 const LA_TIME_ZONE = "America/Los_Angeles";
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function graphemeLength(value: string): number {
   const Segmenter = (Intl as unknown as { Segmenter?: new (locales?: string[], options?: { granularity: string }) => { segment(value: string): Iterable<string> } }).Segmenter;
@@ -52,9 +53,17 @@ export function isMonthBoundary(value: string): boolean {
   return /^\d{4}-\d{2}-01$/.test(value);
 }
 
+export function addRetentionHours(date: Date): Date {
+  return new Date(date.getTime() + 168 * 60 * 60 * 1000);
+}
+
 export function isIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = parseDateParts(value);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export function daysBetween(start: string, end: string): number {
+  return Math.round((parseDateParts(end).getTime() - parseDateParts(start).getTime()) / DAY_MS);
 }
 

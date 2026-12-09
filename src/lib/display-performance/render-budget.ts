@@ -82,3 +82,5 @@ export function boundedGardenCount(
 ): number {
   return planGardenRender({ availableCount, gardenAmount, budget }).renderedCount;
 }
+
+export const getGardenRenderPlan = planGardenRender;

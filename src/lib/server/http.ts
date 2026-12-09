@@ -35,3 +35,7 @@ export async function readJson(request: NextRequest): Promise<{ value: unknown; 
 export function requireConfigured() {
   return isConfigured() ? null : errorResult(503, "UNAVAILABLE");
 }
+
+export function queryValue(request: NextRequest, key: string): string | null {
+  return request.nextUrl.searchParams.get(key);
+}

@@ -115,6 +115,9 @@ export const DISPLAY_EXTERNAL_URLS = {
   peacePromise: "https://heavenlymotherslove.org/en/signature",
 } as const;
 
+// This alias gives callers a name that emphasizes the trust boundary.
+export const TRUSTED_DISPLAY_URLS = DISPLAY_EXTERNAL_URLS;
+
 export const DEFAULT_DISPLAY_GARDEN_AMOUNT: DisplayGardenAmount = "all-active";
 export const DEFAULT_DISPLAY_TEMPO: DisplayTempo = "standard";
 export const DEFAULT_DISPLAY_PLAYLIST: readonly DisplayPlaylistEntry[] = DISPLAY_SCREEN_IDS.map((id) => ({ id, enabled: true }));
@@ -176,6 +179,8 @@ export interface AdminSession {
   role: AdminRole;
   needsMfa: boolean;
 }
+
+export type AdminAssuranceLevel = "aal1" | "aal2";
 
 export interface ApiError {
   error: string;

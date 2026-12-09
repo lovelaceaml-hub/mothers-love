@@ -2,7 +2,7 @@
 
 A live appreciation campaign: people share recognitions on a public page, administrators review them, and a TV in the church shows them. Live at https://mothers-love.vercel.app.
 
-Production is whatever is on `main`: a push to `main` deploys production on Vercel. The current state, the latest release and rollback are in [docs/HANDOFF.md](docs/HANDOFF.md).
+Production is `main` at merge `65f8a5080a9d965169e2abb52d5fdf667d98feea` (pull request [#52](https://github.com/lovelaceaml-hub/mothers-love/pull/52), Plan 33), Vercel deployment `dpl_BFoKZfmc7H73i1ARwSCRHJnXc7G3` (READY, verified 2026-11-11); a push to `main` deploys production. Details and rollback are in [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## Quick links
 
@@ -12,12 +12,12 @@ Production is whatever is on `main`: a push to `main` deploys production on Verc
 - **Admin:** [Sign in](https://mothers-love.vercel.app/admin/login) with email and password, no authenticator; [Display Studio](https://mothers-love.vercel.app/admin/display).
 - **Handoff:** [docs/HANDOFF.md](docs/HANDOFF.md), the current state on one page.
 - **History:** [docs/HISTORY.md](docs/HISTORY.md), every release note, newest first, and what still lives outside `main`.
-- **Latest release:** only bad language holds a recognition for review, pull requests [#61](https://github.com/lovelaceaml-hub/mothers-love/pull/61) and [#62](https://github.com/lovelaceaml-hub/mothers-love/pull/62) with migration 023, live 2026-12-01. The latest plan released is [Plan 35](docs/PLAN-35-november-followups.md) (pull request #56, 2026-11-11).
+- **Latest release:** [Plan 33, security update, speed and cleanup](docs/PLAN-33-polish-and-speed.md), pull request [#52](https://github.com/lovelaceaml-hub/mothers-love/pull/52), live since 2026-11-11 (deployment `dpl_BFoKZfmc7H73i1ARwSCRHJnXc7G3`).
 - **Current plans:** [Plan 32, scheduled public polling](docs/PLAN-32-polling-schedule.md), merged in pull request #40 on 2026-10-12, and [Plan 31, TV display efficiency](docs/PLAN-31-display-efficiency.md), merged through pull requests #30 and #39 on 2026-10-12. The live status of migration 020 is not recorded. [Plan 18](docs/PLAN-18-keep-forever-and-admin-details.md) Sections C and D remain future work.
 - **User manual:** [docs/USER-MANUAL.md](docs/USER-MANUAL.md).
 - **Product contract:** [docs/CONTRACT.md](docs/CONTRACT.md).
 - **Storage:** [The Words of Mother's Love in Drive](https://drive.google.com/drive/folders/1JBeoaxaZ9ZMTIFMSmlKT5jn9rcdysnmw), run evidence, verification captures and finished media. Mounted path: `$HOME/Library/CloudStorage/GoogleDrive-ACCOUNT/My Drive/Projects/Mother's Love/The Words of Mother's Love`.
-- **Source:** [Public repository](https://github.com/lovelaceaml-hub/mothers-love), production branch `main`. Keep live recognitions, names and links out of Git.
+- **Source:** [Private repository](https://github.com/lovelaceaml-hub/mothers-love), production branch `main`.
 - **Deployments:** [Vercel project](https://vercel.com/lvzion/mothers-love).
 
 ## Plans

@@ -99,6 +99,12 @@ export function validateMutation(input: unknown): ValidationResult<{ expectedVer
   return { value: { expectedVersion: Number(expectedVersion), action: action as MutationAction, fields: fields ?? undefined, reason: reason ?? undefined }, issues: [] };
 }
 
+export function validateEditableFields(input: unknown): ValidationResult<EditableRecognitionFields> {
+  const result = validateEditablePatch(input);
+  if (result.issues.length || !result.value || Object.keys(result.value).length !== 4) return { value: null, issues: result.issues.length ? result.issues : [{ field: "fields", code: "required" }] };
+  return { value: result.value as EditableRecognitionFields, issues: [] };
+}
+
 export function validateEditablePatch(input: unknown): ValidationResult<Partial<EditableRecognitionFields>> {
   if (!input || typeof input !== "object") return { value: null, issues: [{ field: "fields", code: "invalid" }] };
   const body = input as Record<string, unknown>;
@@ -287,4 +293,16 @@ export function normalizeSettingsChanges(input: unknown): Record<string, unknown
     result[key] = value;
   }
   return result;
+}
+
+export function validateSettingsChanges(input: unknown): input is Record<string, unknown> {
+  return normalizeSettingsChanges(input) !== null;
+}
+
+export function validReason(value: unknown): value is string {
+  return typeof value === "string" && REASONS.has(value);
+}
+
+export function validRequestKey(value: string): boolean {
+  return REQUEST_KEY_RE.test(value);
 }

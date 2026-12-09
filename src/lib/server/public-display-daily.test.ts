@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { projectPublicDisplayDailyAggregates } from '@/lib/server/public-display-daily';
+import { projectPublicDisplayDailyAggregates } from './public-display-daily';
 
 describe('projectPublicDisplayDailyAggregates', () => {
   it('accepts ordered anonymous daily aggregates', () => {
