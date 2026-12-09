@@ -103,6 +103,18 @@ function latestFirst(left: Recognition, right: Recognition): number {
   return right.id.localeCompare(left.id);
 }
 
+/** The fields the TV reads before anything else. A body without them is a failed read, not a snapshot. */
+function isDisplaySnapshot(value: unknown): value is DisplaySnapshot {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Partial<Record<keyof DisplaySnapshot, unknown>>;
+  const aggregate = candidate.aggregate as Record<string, unknown> | null | undefined;
+  return typeof candidate.serverTime === 'string'
+    && Array.isArray(candidate.recognitions)
+    && Boolean(candidate.settings) && typeof candidate.settings === 'object'
+    && Boolean(aggregate) && typeof aggregate === 'object'
+    && typeof aggregate?.periodStart === 'string' && Array.isArray(aggregate?.expressionCounts);
+}
+
 function eligibleRecognitions(snapshot: DisplaySnapshot | null, nowMs: number): Recognition[] {
   if (!snapshot) return [];
   return snapshot.recognitions
@@ -1109,7 +1121,8 @@ export function V6DisplayExperience({ verifiedSnapshot, verifiedNowMs }: { verif
         setUnavailable(false);
         return;
       }
-      acceptSnapshot(payload as DisplaySnapshot, responseTag);
+      if (!isDisplaySnapshot(payload)) throw new Error('Display snapshot response was not a snapshot.');
+      acceptSnapshot(payload, responseTag);
     } catch {
       if (timedOut || !controller.signal.aborted) setStale(true);
     } finally {
