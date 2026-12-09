@@ -10,11 +10,7 @@ import { buildActiveDisplayFixture, recognition } from './helpers';
  * Called by welcome.spec.ts, orbit.spec.ts and milestone.spec.ts.
  */
 export function graphemeCount(text: string): number {
-  const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-  let count = 0;
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  for (const _ of segmenter.segment(text)) count++;
-  return count;
+  return [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(text)].length;
 }
 
 /**

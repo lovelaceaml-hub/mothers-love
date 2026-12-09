@@ -35,7 +35,6 @@ const CANDIDATES = [
 ].filter((dir): dir is string => !!dir);
 const KIT = CANDIDATES.find(dir => existsSync(path.join(dir, "peace.glb")) && existsSync(path.join(dir, "joy.glb")));
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Loose = any;
 
 /** three's DRACOLoader decodes in a Web Worker; this runs the same decode in process with the
