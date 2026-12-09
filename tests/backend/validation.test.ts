@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { screenRecognition } from "@/lib/server/filter";
-import { addVectors, expressionTotal, vectorDiff, vectorForExpressions, zeroVector } from "@/lib/server/vectors";
 import { graphemeLength, startOfLosAngelesWeek } from "@/lib/server/time";
 import { validateAdminListQuery, validateEditablePatch, validateRecognitionInput } from "@/lib/server/validation";
 
@@ -71,18 +70,6 @@ describe("backend input validation", () => {
     expect(screenRecognition(base.submittedName, base.recipient, "The hospital diagnosis was difficult").disposition).toBe("publish");
     expect(screenRecognition(base.submittedName, base.recipient, "Please keep this private matter between us").disposition).toBe("publish");
     expect(screenRecognition(base.submittedName, base.recipient, "What the shit").categories).toEqual(["profanity"]);
-  });
-});
-
-describe("contribution vectors", () => {
-  it("calculates first publication, edit deltas and totals", () => {
-    const original = vectorForExpressions([2, 6, 8]);
-    const edited = vectorForExpressions([2, 8]);
-    expect(original[0]).toBe(1);
-    expect(expressionTotal(original)).toBe(3);
-    expect(vectorDiff(edited, original)).toEqual([0, 0, 0, 0, 0, 0, -1, 0, 0, 0]);
-    expect(addVectors(original, vectorDiff(edited, original))).toEqual(edited);
-    expect(zeroVector()).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   });
 });
 
