@@ -14,13 +14,6 @@ export interface RecognitionInput {
   requestKey: string;
 }
 
-export interface EditableRecognitionFields {
-  submittedName: string;
-  recipient: string;
-  message: string;
-  expressionIds: number[];
-}
-
 export type RecognitionStatus = "held" | "published" | "hidden" | "invalid";
 
 export interface Recognition {
@@ -115,10 +108,6 @@ export const DISPLAY_EXTERNAL_URLS = {
   peacePromise: "https://heavenlymotherslove.org/en/signature",
 } as const;
 
-// This alias gives callers a name that emphasizes the trust boundary.
-export const TRUSTED_DISPLAY_URLS = DISPLAY_EXTERNAL_URLS;
-
-export const DEFAULT_DISPLAY_GARDEN_AMOUNT: DisplayGardenAmount = "all-active";
 export const DEFAULT_DISPLAY_TEMPO: DisplayTempo = "standard";
 export const DEFAULT_DISPLAY_PLAYLIST: readonly DisplayPlaylistEntry[] = DISPLAY_SCREEN_IDS.map((id) => ({ id, enabled: true }));
 export const DEFAULT_DISPLAY_EFFECTS: DisplayEffects = {
@@ -180,20 +169,9 @@ export interface AdminSession {
   needsMfa: boolean;
 }
 
-export type AdminAssuranceLevel = "aal1" | "aal2";
-
 export interface ApiError {
   error: string;
   code: string;
-}
-
-export interface Device {
-  id: string;
-  label: string;
-  lastSeenAt: string | null;
-  appliedVersion: number;
-  appliedSnapshotRevision: number;
-  revoked: boolean;
 }
 
 export interface ApiClientOptions extends RequestInit {

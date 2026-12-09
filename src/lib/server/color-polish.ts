@@ -1,5 +1,4 @@
 import {
-  COLOR_POLISH_DURATIONS,
   COLOR_POLISH_REQUIRED_SCENES,
   COLOR_POLISH_SCENES,
   COLOR_POLISH_VERSION,
@@ -14,7 +13,6 @@ import type { Aggregate } from "@/lib/contracts";
 import { endOfLosAngelesWeek, isoDateInLosAngeles, isIsoDate, startOfLosAngelesMonth, startOfLosAngelesWeek } from "./time";
 import { guardedPublicDisplayRead } from "./public-display-read";
 import { projectPublicDisplaySnapshot } from "./public-display";
-import { UUID_PATTERN } from "@/lib/uuid";
 
 export type ColorPolishQuery = {
   data: unknown;
@@ -224,9 +222,6 @@ export function buildColorPolishGoal(previousCounts: readonly number[], currentC
   return calculateColorPolishGoal(selectLeastUsedExpression(previousCounts), currentCounts, weekStart, weekEnd);
 }
 
-export const selectWeeklyFocusExpression = selectLeastUsedExpression;
-export const deriveColorPolishGoal = buildColorPolishGoal;
-
 export function projectColorPolishSnapshot(value: unknown): ColorPolishSnapshot | null {
   if (!isPlainRecord(value) || value.ok !== true) return null;
   const base = projectPublicDisplaySnapshot(value);
@@ -289,12 +284,3 @@ export async function queryColorPolishSnapshot(
   return read.error ? { data: null, error: read.error } : { ...read.value, error: null };
 }
 
-export const COLOR_POLISH_DEFAULT_PRESENTATION: ColorPolishPresentation = {
-  version: COLOR_POLISH_VERSION,
-  enabled: false,
-  playlist: COLOR_POLISH_SCENES.map((id) => ({ id, enabled: true, durationSeconds: COLOR_POLISH_DURATIONS[id] })),
-};
-
-export function isColorPolishRecognitionId(value: unknown): value is string {
-  return typeof value === "string" && UUID_PATTERN.test(value);
-}

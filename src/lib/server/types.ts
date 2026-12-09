@@ -21,11 +21,6 @@ export type Recognition = {
   featured: boolean;
 };
 
-export type AdminRecognition = Recognition & {
-  submittedName: string;
-  reason: string | null;
-};
-
 export type EditableRecognitionFields = {
   submittedName: string;
   recipient: string;
@@ -65,27 +60,6 @@ export type DisplaySettings = {
   externalUrls?: { dailyPractice: string; peacePromise: string };
   showTrails: boolean;
   showConstellations: boolean;
-};
-
-export type Device = {
-  id: string;
-  label: string;
-  lastSeenAt: string | null;
-  appliedVersion: number;
-  appliedSnapshotRevision: number;
-  revoked: boolean;
-};
-
-export type DisplaySnapshot = {
-  serverTime: string;
-  revision: number;
-  recognitions: Recognition[];
-  aggregate: Aggregate;
-  settings: DisplaySettings;
-  submissionUrl: string;
-  cursor: string;
-  sync: "reset" | "delta";
-  arrivals: Array<{ eventId: string; recognitionId: string; publishedAt: string }>;
 };
 
 export type ApiResult = {

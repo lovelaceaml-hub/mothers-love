@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import QRCode from 'qrcode';
 
-import { EXPRESSIONS, TAGLINE, TITLE } from '@/lib/catalog';
+import { CAMPAIGN_TAGLINE, CAMPAIGN_TITLE, EXPRESSIONS } from '@/lib/catalog';
 import type { DisplaySnapshot, Recognition } from '@/lib/contracts';
 import { api, ApiClientError } from '@/lib/client-api';
 import { parseDisplaySnapshotEtag, projectDisplaySnapshotHeartbeat } from '@/lib/display/snapshot-heartbeat';
@@ -984,7 +984,7 @@ function Shell({ children, snapshot, nowServerMs, nowMs, queueCount, arrival, fe
     <main className={`${styles.display} ${stale ? styles.stale : ''} ${lowActivity ? styles.lowActivity : ''}`} data-testid="display-v6">
       <div className={styles.background} aria-hidden="true"><span /><i /><b /></div>
       <header className={styles.header}>
-        <div><h1>{TITLE}</h1><p>{TAGLINE}</p></div>
+        <div><h1>{CAMPAIGN_TITLE}</h1><p>{CAMPAIGN_TAGLINE}</p></div>
         <div className={styles.headerRight}>
           <span className={styles.likesPill}>♡ <strong>{reactionTotal}</strong> visible hearts</span>
           <div><strong>{formatHeaderDate(nowServerMs)}</strong><small>{stale ? 'RECONNECTING · LAST VERIFIED DATA' : pollingMode(nowMs) !== 'fast' ? 'LAST VERIFIED DATA · SCHEDULED UPDATES' : 'LIVE TV DISPLAY'}</small></div>

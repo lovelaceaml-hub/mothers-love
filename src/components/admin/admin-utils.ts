@@ -267,14 +267,6 @@ export const periodLabel = (period: 'week' | 'month' | 'all' | 'custom'): string
   }
 };
 
-export type AckState = 'saved' | 'pending' | 'applied';
-
-export const ackLabel = (state: AckState, browserApplied: boolean): string => {
-  if (state === 'pending') return 'Pending delivery';
-  if (state === 'saved') return 'Unsaved changes';
-  return browserApplied ? 'Applied by browser' : 'Saved';
-};
-
 export const makeAggregateCsv = (aggregate: {
   periodStart: string;
   periodEnd: string;
