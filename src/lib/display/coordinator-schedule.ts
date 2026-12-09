@@ -9,7 +9,7 @@ import {
   type Recognition,
 } from '@/lib/contracts';
 import { EXPRESSIONS } from '@/lib/catalog';
-import { planGardenRender } from '@/lib/display-performance';
+import { planGardenRender } from '@/lib/display-performance/render-budget';
 import type { DisplayScreen, PresentationState } from './coordinator-types';
 import { readingTotalDuration } from './coordinator-reading';
 

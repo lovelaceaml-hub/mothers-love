@@ -9,9 +9,8 @@ import { createPortal } from 'react-dom';
 import { GardenCard, GardenScene, projectGardenAggregate, projectGardenRecognition } from '@/components/display/garden';
 import { MonthlyImpact, NineExpressions, SharedExpression, sharedExpressionId } from '@/components/display/insights';
 import { DailyPractice, EverydayPeace, ExpressionSpotlight, OneKindWord, PeacePromise } from '@/components/display/teaching/TeachingScreens';
-import * as DisplayExperienceModule from '@/components/display/DisplayExperience';
 import { recognitionReadingPageCount } from '@/lib/display/coordinator';
-import type { DisplayMotion, DisplayScreenId, DisplaySettings, Recognition } from '@/lib/contracts';
+import type { DisplayMotion, DisplayScreenId, DisplaySettings } from '@/lib/contracts';
 
 import {
   createSamplePreviewSnapshot,
@@ -25,6 +24,7 @@ import {
   type PreviewEmptyReason,
   type PublicPreviewSnapshot,
 } from './preview-model';
+import { FeaturedRecognitionView } from './FeaturedRecognitionView';
 import styles from './DisplayStudioPreview.module.css';
 
 type PreviewSource = 'sample' | 'approved';
@@ -77,18 +77,6 @@ const PreviewDailyPractice = DailyPractice as unknown as TimedComponent<Componen
 const PreviewOneKindWord = OneKindWord as unknown as TimedComponent<ComponentProps<typeof OneKindWord>>;
 const PreviewEverydayPeace = EverydayPeace as unknown as TimedComponent<ComponentProps<typeof EverydayPeace>>;
 const PreviewPeacePromise = PeacePromise as unknown as TimedComponent<ComponentProps<typeof PeacePromise>>;
-
-type FeaturedPreviewProps = {
-  recognition: Recognition;
-  readingPageIndex?: number;
-  reactionCount?: number;
-  elapsedMs?: number;
-  motion?: DisplayMotion;
-};
-
-const FeaturedRecognitionView = (DisplayExperienceModule as unknown as {
-  FeaturedRecognitionView?: ComponentType<FeaturedPreviewProps>;
-}).FeaturedRecognitionView;
 
 function screenTitle(id: DisplayScreenId): string {
   return SCREEN_INFO.find((screen) => screen.id === id)?.title ?? id;
@@ -223,7 +211,7 @@ function ActualPreviewScreen({ screen, snapshot, settings, elapsedMs }: { screen
     case 'garden':
       return <PreviewGardenScene records={records} amount={settings.gardenAmount ?? 'all-active'} nowMs={nowMs} decoration="full" tempo={tempo} motion={motion} requestedDecoration={effects} reducedMotion={reducedMotion} elapsedMs={elapsedMs} />;
     case 'featured':
-      return featured && FeaturedRecognitionView ? <FeaturedRecognitionView recognition={featured} readingPageIndex={featuredPageIndex} /> : null;
+      return featured ? <FeaturedRecognitionView recognition={featured} readingPageIndex={featuredPageIndex} /> : null;
     case 'impact':
       return <PreviewMonthlyImpact aggregate={aggregate} elapsedMs={elapsedMs} motion={motion} />;
     case 'expressions':
