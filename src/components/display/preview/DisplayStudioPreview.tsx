@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom';
 import { GardenCard, GardenScene, projectGardenAggregate, projectGardenRecognition } from '@/components/display/garden';
 import { MonthlyImpact, NineExpressions, SharedExpression, sharedExpressionId } from '@/components/display/insights';
 import { DailyPractice, EverydayPeace, ExpressionSpotlight, OneKindWord, PeacePromise } from '@/components/display/teaching/TeachingScreens';
-import { recognitionReadingPageCount } from '@/lib/display/coordinator';
+import { recognitionReadingPageCount } from '@/lib/display/reading-pages';
 import type { DisplayMotion, DisplayScreenId, DisplaySettings } from '@/lib/contracts';
 
 import {

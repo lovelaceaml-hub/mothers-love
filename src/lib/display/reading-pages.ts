@@ -1,8 +1,8 @@
-/** How a recognition's message is paged and how long each page is read. */
+/** How a recognition's message is paged and how long it is read (Display Studio's Featured preview). */
 import type { Recognition } from '@/lib/contracts';
 
-export const READING_MESSAGE_PAGE_GRAPHEMES = 180;
-export const READING_MESSAGE_PAGE_LINES = 7;
+const READING_MESSAGE_PAGE_GRAPHEMES = 180;
+const READING_MESSAGE_PAGE_LINES = 7;
 
 function graphemes(text: string): string[] {
   const segmenter = (Intl as typeof Intl & {
@@ -46,8 +46,4 @@ export function recognitionReadingPageCount(recognition: Recognition): number {
 export function readingTotalDuration(recognition: Recognition, minimumMs = 12_000): number {
   const expressionWeight = recognition.expressionIds.length * 350;
   return Math.max(minimumMs, Math.min(120_000, 12_000 + graphemes(recognition.message).length * 30 + expressionWeight));
-}
-
-export function readingPageDuration(recognition: Recognition, minimumMs = 12_000): number {
-  return Math.ceil(readingTotalDuration(recognition, minimumMs) / recognitionReadingPageCount(recognition));
 }

@@ -1,4 +1,4 @@
-import { durationFor } from '@/lib/display/coordinator';
+import { durationFor } from '@/lib/display/screen-duration';
 import {
   DEFAULT_DISPLAY_EFFECTS,
   DEFAULT_DISPLAY_PLAYLIST,

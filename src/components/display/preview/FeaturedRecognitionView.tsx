@@ -1,6 +1,6 @@
 import { EXPRESSIONS } from '@/lib/catalog';
 import type { Recognition } from '@/lib/contracts';
-import { recognitionReadingPageCount, splitVerbatimMessage } from '@/lib/display/coordinator';
+import { recognitionReadingPageCount, splitVerbatimMessage } from '@/lib/display/reading-pages';
 
 import styles from './FeaturedRecognitionView.module.css';
 
