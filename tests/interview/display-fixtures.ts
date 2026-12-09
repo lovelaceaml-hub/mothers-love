@@ -5,20 +5,7 @@ import {
   type DisplaySnapshot,
 } from '@/lib/contracts';
 
-export const SYNTHETIC_SERVER_TIME = '2026-09-08T12:00:00.000Z';
-
-export const PLAN08_SCREEN_LABELS = {
-  garden: 'Recognition Garden',
-  featured: 'Featured Recognition',
-  impact: 'Monthly Impact',
-  expressions: 'Nine Expressions',
-  'shared-expression': 'Shared Expression',
-  spotlight: 'Expression Spotlight',
-  'daily-practice': 'Daily Practice',
-  'one-kind-word': 'One Kind Word',
-  'everyday-peace': 'Everyday Peace',
-  'peace-promise': 'Peace Promise',
-} as const;
+const SYNTHETIC_SERVER_TIME = '2026-09-08T12:00:00.000Z';
 
 const BASE_SETTINGS: DisplaySettings = {
   version: 8,
@@ -34,7 +21,7 @@ const BASE_SETTINGS: DisplaySettings = {
   showConstellations: true,
 };
 
-export function modernDisplaySettings(overrides: Partial<DisplaySettings> = {}): DisplaySettings {
+function modernDisplaySettings(overrides: Partial<DisplaySettings> = {}): DisplaySettings {
   return {
     ...BASE_SETTINGS,
     gardenAmount: 'all-active',
@@ -48,7 +35,7 @@ export function modernDisplaySettings(overrides: Partial<DisplaySettings> = {}):
   };
 }
 
-export function syntheticRecognition(id: number, options: { longMessage?: boolean } = {}) {
+function syntheticRecognition(id: number, options: { longMessage?: boolean } = {}) {
   return {
     id: `synthetic-plan08-${id}`,
     recipient: `Synthetic recipient ${id}`,
@@ -93,11 +80,4 @@ export function syntheticSnapshot(options: {
     sync: 'reset',
     arrivals: [],
   };
-}
-
-export function snapshotWithLargeActiveSet(count = 96): DisplaySnapshot {
-  return syntheticSnapshot({
-    count,
-    settings: { gardenAmount: 999, maxBubbles: 6 },
-  });
 }

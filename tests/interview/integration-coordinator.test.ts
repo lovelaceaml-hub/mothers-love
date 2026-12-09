@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState, displayReducer, storyIndexFor, type PresentationState } from '@/lib/display/coordinator';
-import { syntheticSnapshot } from '../plan08/display-fixtures';
+import { syntheticSnapshot } from './display-fixtures';
 
 function initial(ids: string[], count = 2, tempo = 'standard') {
   const snap = syntheticSnapshot({ count, settings: { playlist: ids.map(id => ({ id, enabled: true })) as NonNullable<ReturnType<typeof syntheticSnapshot>['settings']['playlist']>, tempo: tempo as 'standard' } });
