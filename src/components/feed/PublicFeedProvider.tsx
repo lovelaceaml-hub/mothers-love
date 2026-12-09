@@ -277,10 +277,6 @@ export async function fetchReactionCounts(ids: readonly string[], signal?: Abort
   return new Map(payload.map((item) => [item.id, item]));
 }
 
-export function ReactionCount({ count }: { count: number }) {
-  return <span className={styles.publicFeedCompanionCount}>{count} {count === 1 ? 'heart' : 'hearts'}</span>;
-}
-
 function FeedState({ compact = false }: { compact?: boolean }) {
   const { items, status, retry } = usePublicFeed();
   const heading = 'Recent recognitions';
@@ -289,7 +285,7 @@ function FeedState({ compact = false }: { compact?: boolean }) {
     return (
       <div className={compact ? styles.companionState : styles.stateCard} aria-live="polite" aria-busy="true">
         <span aria-hidden="true">•••</span>
-        <h2>{status === 'hidden' ? 'Loading recognitions' : 'Loading recognitions'}</h2>
+        <h2>Loading recognitions</h2>
       </div>
     );
   }
@@ -1157,27 +1153,6 @@ export function PublicFeedProvider({ children }: { children: ReactNode }) {
   };
 
   return <PublicFeedContext.Provider value={context}>{children}</PublicFeedContext.Provider>;
-}
-
-export function CompactPublicFeed() {
-  const { items, status } = usePublicFeed();
-
-  return (
-    <section
-      className={styles.publicFeedCompact}
-      role="region"
-      aria-label="Live campaign"
-      data-testid="submission-live-feed"
-    >
-      <div className={styles.publicFeedCompactHeading}>
-        <p>Live from the campaign</p>
-        <h2>Latest recognitions</h2>
-      </div>
-      <div className={styles.publicFeedCompactViewport} role="region" aria-label="Latest recognitions" tabIndex={0}>
-        {status === 'ready' && items.length > 0 ? <FeedCompanionList items={items} /> : <FeedState compact />}
-      </div>
-    </section>
-  );
 }
 
 export function PublicFeedFrame({ children }: { children: ReactNode }) {
