@@ -1,3 +1,0 @@
-baseline exit 1
-worktree-env exit 1
-DONE
