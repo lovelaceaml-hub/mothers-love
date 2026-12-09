@@ -1583,7 +1583,7 @@ test(`captures the bright single and group arrival at start, mid flight and afte
   test.setTimeout(300_000);
   const outputFolder =
     process.env.L14_CAPTURE_DIR ??
-    resolve(process.cwd(), 'docs/runs/2026-09-18-tv-fit/logs/captures/L14/after');
+    resolve(process.cwd(), 'test-results/arrival-captures');
   await mkdir(outputFolder, { recursive: true });
 
   const written: string[] = [];
@@ -1720,7 +1720,7 @@ test(`captures every frame style, single and group, under the bright backdrop at
   await page.setViewportSize({ width, height: 1080 * zoom });
   const outputFolder =
     process.env.L14_CAPTURE_DIR ??
-    resolve(process.cwd(), 'docs/runs/2026-09-18-tv-fit/logs/captures/L14/after');
+    resolve(process.cwd(), 'test-results/arrival-captures');
   await mkdir(outputFolder, { recursive: true });
   const snapshot = buildActiveDisplayFixture() as ArrivalSnapshot;
   const frame = await loadRenderer(page);
@@ -2032,7 +2032,7 @@ test(`a 500 grapheme message fits whole on the full screen single orb and pages 
   expect(graphemeCount(MOSTLY_LONG_MESSAGE_500)).toBe(500);
   const outputFolder =
     process.env.L14_CAPTURE_DIR ??
-    resolve(process.cwd(), 'docs/runs/2026-09-18-tv-fit/logs/captures/L14/after');
+    resolve(process.cwd(), 'test-results/arrival-captures');
   await mkdir(outputFolder, { recursive: true });
 
   const pagesFor = async (prefix: string) =>
