@@ -31,3 +31,6 @@ cache/
 *.sqlite
 *.sqlite3
 *.db
+
+# Design records the build never reads
+prototypes/
