@@ -5,7 +5,6 @@ import { kitMaterialWords } from "../kit/kit-materials";
 import { bloomFraction } from "./arrival-choreography";
 import { softDot } from "./study-materials";
 import {
-  type StageEffects,
   type ArrivalStage,
   type StageContext,
   PEARL_Y,

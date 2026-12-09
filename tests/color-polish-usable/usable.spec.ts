@@ -1,5 +1,4 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
-import { studioSnapshot, studioSettings } from '../interview/studio-fixtures';
 import { parkedInCloud } from '../cloud-parked';
 
 // Saturday morning in Los Angeles. The TV refreshes every few seconds, treats 60 seconds
@@ -9,7 +8,6 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: new Date('2026-09-12T16:00:00Z') });
 });
 
-const syntheticSupabaseUrl = 'https://synthetic.supabase.invalid';
 const syntheticToken = 'synthetic-access-token';
 
 const settings = (overrides: Record<string, unknown> = {}) => ({
@@ -41,22 +39,6 @@ const overview = (overrides: Record<string, unknown> = {}) => ({
     revision: 8,
   },
   settings: settings(),
-  ...overrides,
-});
-
-const recognition = (overrides: Record<string, unknown> = {}) => ({
-  id: 'synthetic-recognition',
-  recipient: 'Mina K.',
-  message: 'Thank you for being there.',
-  expressionIds: [2, 8],
-  createdAt: '2026-09-08T08:00:00.000Z',
-  firstPublishedAt: '2026-09-08T08:00:00.000Z',
-  expiresAt: '2026-09-15T08:00:00.000Z',
-  version: 3,
-  status: 'published',
-  featured: false,
-  submittedName: 'Synthetic Sender',
-  reason: null,
   ...overrides,
 });
 

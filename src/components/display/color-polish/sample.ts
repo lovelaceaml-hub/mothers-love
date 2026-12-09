@@ -3,7 +3,6 @@ import {
   COLOR_POLISH_REQUIRED_SCENES,
   COLOR_POLISH_SCENES,
   COLOR_POLISH_VERSION,
-  type ColorPolishScene,
   type ColorPolishSnapshot,
 } from '@/lib/color-polish/contracts';
 import {

@@ -11,9 +11,6 @@ import { studyTvPage } from "./tv-page";
 import {
   type KitCorridorSite,
   type V3,
-  type CorridorIslet,
-  type CorridorPost,
-  type CorridorCloud,
   KIT_ISLAND,
   POST_VIEW_DISTANCE,
   ISLET_VIEW_DISTANCE,
