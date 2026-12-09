@@ -113,5 +113,3 @@ export function observeFrame(
   }
   return next;
 }
-
-export const updateAdaptiveQuality = observeFrame;

@@ -32,8 +32,3 @@ export async function verifyAdmin(request: NextRequest, _requireAal2 = false): P
   if (!role) return { actor: null, result: { status: 403, code: "FORBIDDEN" } };
   return { actor: { userId: data.user.id, email: data.user.email ?? null, role, aal2 } };
 }
-
-export async function verifyDisplaySession(tokenHash: string | null): Promise<{ tokenHash: string } | { status: number; code: string }> {
-  if (!tokenHash) return { status: 401, code: "UNAUTHENTICATED" };
-  return { tokenHash };
-}

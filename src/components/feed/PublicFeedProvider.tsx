@@ -1159,27 +1159,6 @@ export function PublicFeedProvider({ children }: { children: ReactNode }) {
   return <PublicFeedContext.Provider value={context}>{children}</PublicFeedContext.Provider>;
 }
 
-export function CompactPublicFeed() {
-  const { items, status } = usePublicFeed();
-
-  return (
-    <section
-      className={styles.publicFeedCompact}
-      role="region"
-      aria-label="Live campaign"
-      data-testid="submission-live-feed"
-    >
-      <div className={styles.publicFeedCompactHeading}>
-        <p>Live from the campaign</p>
-        <h2>Latest recognitions</h2>
-      </div>
-      <div className={styles.publicFeedCompactViewport} role="region" aria-label="Latest recognitions" tabIndex={0}>
-        {status === 'ready' && items.length > 0 ? <FeedCompanionList items={items} /> : <FeedState compact />}
-      </div>
-    </section>
-  );
-}
-
 export function PublicFeedFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { items, status } = usePublicFeed();

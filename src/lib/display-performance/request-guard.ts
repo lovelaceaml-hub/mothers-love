@@ -72,5 +72,3 @@ export function createRequestInFlightGuard(): RequestInFlightGuard {
     run,
   };
 }
-
-export const createInFlightGuard = createRequestInFlightGuard;
