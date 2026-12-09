@@ -1,4 +1,4 @@
-import { CONTENT_TAG_PATTERN, parseContentEtag } from "@/lib/etag";
+import { parseContentEtag } from "@/lib/etag";
 
 export type DisplaySnapshotHeartbeat = {
   unchanged: true;
@@ -15,8 +15,4 @@ export function projectDisplaySnapshotHeartbeat(value: unknown): DisplaySnapshot
 
 export function parseDisplaySnapshotEtag(value: string | null): string | null {
   return parseContentEtag(value);
-}
-
-export function matchesDisplaySnapshotEtag(value: string | null, expected: string | null): boolean {
-  return expected !== null && CONTENT_TAG_PATTERN.test(expected) && parseContentEtag(value) === expected;
 }

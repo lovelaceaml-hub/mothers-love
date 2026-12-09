@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  matchesDisplaySnapshotEtag,
   parseDisplaySnapshotEtag,
   projectDisplaySnapshotHeartbeat,
 } from "@/lib/display/snapshot-heartbeat";
@@ -24,14 +23,5 @@ describe("display snapshot conditional response", () => {
     expect(parseDisplaySnapshotEtag(`"${tag},${tag}"`)).toBeNull();
     expect(parseDisplaySnapshotEtag(`"${"A".repeat(32)}"`)).toBeNull();
     expect(parseDisplaySnapshotEtag(null)).toBeNull();
-  });
-
-  it("matches strong or weak response validators only to the expected digest", () => {
-    const tag = "b".repeat(32);
-    expect(matchesDisplaySnapshotEtag(`"${tag}"`, tag)).toBe(true);
-    expect(matchesDisplaySnapshotEtag(`W/"${tag}"`, tag)).toBe(true);
-    expect(matchesDisplaySnapshotEtag(`W/"${"c".repeat(32)}"`, tag)).toBe(false);
-    expect(matchesDisplaySnapshotEtag(null, tag)).toBe(false);
-    expect(matchesDisplaySnapshotEtag(`"${tag}"`, null)).toBe(false);
   });
 });

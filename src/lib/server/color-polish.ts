@@ -20,10 +20,6 @@ export type ColorPolishQuery = {
   error: Error | null;
 };
 
-export type ColorPolishPresentationChanges = {
-  playlist?: ColorPolishPresentation["playlist"];
-};
-
 const MAX_TIMESTAMP_LENGTH = 64;
 const MAX_CALENDAR_DAYS = 31;
 const MIN_PRESENTATION_DURATION_SECONDS = 12;
@@ -113,7 +109,7 @@ function projectCalendar(value: unknown, serverTimeMs: number): Aggregate[] | nu
   return output;
 }
 
-function projectPresentation(value: unknown, appendMissingOptional = true): ColorPolishPresentation | null {
+function projectPresentation(value: unknown): ColorPolishPresentation | null {
   if (!isPlainRecord(value) || !hasExactKeys(value, PRESENTATION_KEYS)) return null;
   if (value.version !== COLOR_POLISH_VERSION || typeof value.enabled !== "boolean" || !Array.isArray(value.playlist)) return null;
   if (value.playlist.length < COLOR_POLISH_REQUIRED_SCENES.length || value.playlist.length > COLOR_POLISH_SCENES.length) return null;
@@ -133,19 +129,7 @@ function projectPresentation(value: unknown, appendMissingOptional = true): Colo
   // saved before the screen existed, or before that SQL ran) it is appended with its
   // default entry, so the TV and the Studio always receive the full list.
   if (!COLOR_POLISH_REQUIRED_SCENES.every((scene) => seen.has(scene)) || !playlist.some((entry) => entry.enabled)) return null;
-  return { version: COLOR_POLISH_VERSION, enabled: value.enabled, playlist: appendMissingOptional ? normalizeColorPolishPlaylist(playlist) : playlist };
-}
-
-export function projectColorPolishPresentationChanges(value: unknown): ColorPolishPresentationChanges | null {
-  if (!isPlainRecord(value) || !hasOnlyKeys(value, ["playlist"]) || Object.keys(value).length === 0) return null;
-  const changes: ColorPolishPresentationChanges = {};
-  // A change request is stored exactly as sent (ten or eleven entries): nothing is
-  // appended here, so a ten entry playlist still saves against a database whose
-  // validator has not yet been replaced by database/014_color_polish_live_feed.sql.
-  const projected = projectPresentation({ version: COLOR_POLISH_VERSION, enabled: true, playlist: value.playlist }, false);
-  if (!projected) return null;
-  changes.playlist = projected.playlist;
-  return changes;
+  return { version: COLOR_POLISH_VERSION, enabled: value.enabled, playlist: normalizeColorPolishPlaylist(playlist) };
 }
 
 function projectGoal(value: unknown, currentWeek: Aggregate, serverTimeMs: number): ColorPolishGoal | null {
