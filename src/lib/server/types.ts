@@ -1,5 +1,3 @@
-export type RecognitionStatus = "held" | "published" | "hidden" | "invalid";
-
 export type RecognitionInput = {
   submittedName: string;
   recipient: string;
@@ -8,58 +6,11 @@ export type RecognitionInput = {
   requestKey: string;
 };
 
-export type Recognition = {
-  id: string;
-  recipient: string;
-  message: string;
-  expressionIds: number[];
-  createdAt: string;
-  firstPublishedAt: string | null;
-  expiresAt: string;
-  version: number;
-  status: RecognitionStatus;
-  featured: boolean;
-};
-
 export type EditableRecognitionFields = {
   submittedName: string;
   recipient: string;
   message: string;
   expressionIds: number[];
-};
-
-export type Aggregate = {
-  periodStart: string;
-  periodEnd: string;
-  recognitions: number;
-  expressionCounts: number[];
-  expressionTotal: number;
-  revision: number;
-};
-
-export type DisplaySettings = {
-  version: number;
-  mode: "normal" | "quiet" | "neutral";
-  motion: "calm" | "standard" | "lively" | "still";
-  pauseArrivals: boolean;
-  pauseRotation: boolean;
-  collectionOpen: boolean;
-  lowActivityMinutes: number;
-  readingSeconds: number;
-  maxBubbles: number;
-  gardenAmount?: "all-active" | number;
-  playlist?: Array<{
-    id: "garden" | "featured" | "impact" | "expressions" | "shared-expression" | "spotlight" | "daily-practice" | "one-kind-word" | "everyday-peace" | "peace-promise";
-    enabled: boolean;
-    durationSeconds?: number;
-  }>;
-  tempo?: "slow" | "standard" | "fast" | "calm" | "gentle" | "lively";
-  durationOverrides?: Partial<Record<"garden" | "featured" | "impact" | "expressions" | "shared-expression" | "spotlight" | "daily-practice" | "one-kind-word" | "everyday-peace" | "peace-promise", number>>;
-  effects?: { trails: boolean; constellations: boolean; sparkles?: boolean; background?: boolean };
-  sound?: { enabled: boolean; volume: number; arrivalChime: boolean; milestoneChime: boolean };
-  externalUrls?: { dailyPractice: string; peacePromise: string };
-  showTrails: boolean;
-  showConstellations: boolean;
 };
 
 export type ApiResult = {
