@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
   const client = authClient();
   if (!client) return errorResult(503, "UNAVAILABLE");
   const redirectTo = "https://mothers-love.vercel.app/admin/set-password";
-  const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true, ...(redirectTo ? { emailRedirectTo: redirectTo } : {}) } });
+  const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: redirectTo } });
   if (error) return errorResult(503, "INVITATION_UNAVAILABLE");
   const response = existingInvitationRetry
     ? { ok: true, invited: true }

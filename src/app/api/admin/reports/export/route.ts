@@ -3,27 +3,17 @@ import { verifyAdmin } from "@/lib/server/auth";
 import { actorPayload, databaseAction } from "@/lib/server/operations";
 import { errorResult } from "@/lib/server/response";
 import { requireConfigured } from "@/lib/server/http";
-import { endOfLosAngelesMonth, endOfLosAngelesWeek, isoDateInLosAngeles, startOfLosAngelesMonth, startOfLosAngelesWeek } from "@/lib/server/time";
-import { validateReportQuery } from "@/lib/server/validation";
-
-function bounds(request: NextRequest) {
-  const period = validateReportQuery(request.nextUrl.searchParams.get("period"), request.nextUrl.searchParams.get("from"), request.nextUrl.searchParams.get("to"));
-  if (!period) return null;
-  const now = new Date();
-  if (period.period === "week") return { from: startOfLosAngelesWeek(now), to: endOfLosAngelesWeek(now) };
-  if (period.period === "month") return { from: startOfLosAngelesMonth(now), to: endOfLosAngelesMonth(now) };
-  if (period.period === "all") return { from: "1970-01-01", to: isoDateInLosAngeles(now) };
-  return { from: period.from!, to: endOfLosAngelesMonth(new Date(`${period.to}T12:00:00Z`)) };
-}
+import { reportBounds } from "@/lib/server/report-bounds";
 
 export async function GET(request: NextRequest) {
   const unavailable = requireConfigured();
   if (unavailable) return unavailable;
   const verified = await verifyAdmin(request, true);
   if (!verified.actor) return errorResult(verified.result?.status || 401, verified.result?.code || "UNAUTHENTICATED");
-  const period = bounds(request);
-  if (!period) return errorResult(400, "INVALID_REQUEST");
-  const result = await databaseAction("admin_report", { actor: actorPayload(verified.actor), ...period });
+  const bounds = reportBounds(request);
+  if (!bounds) return errorResult(400, "INVALID_REQUEST");
+  // The export has always sent only the dates, not the period name.
+  const result = await databaseAction("admin_report", { actor: actorPayload(verified.actor), from: bounds.from, to: bounds.to });
   if (result.error || !result.data || result.data.ok !== true) return errorResult(Number(result.data?.status) || 503, String(result.data?.code || "DATABASE_ERROR"));
   const aggregate = result.data.aggregate as Record<string, unknown>;
   const expressionCounts = Array.isArray(aggregate.expressionCounts) ? aggregate.expressionCounts : [];
