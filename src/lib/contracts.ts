@@ -103,7 +103,11 @@ export type DisplaySound = {
   milestoneChime: boolean;
 };
 
-/** The public form the TV QR codes point to; the TV only accepts this exact address. */
+/**
+ * The recognition form address every snapshot carries as submissionUrl. The server and the TV
+ * accept a snapshot only with this exact value, and the TV shows its QR code only when it
+ * matches. The QR code itself opens the home page, not this form.
+ */
 export const SUBMISSION_URL = "https://mothers-love.vercel.app/recognize";
 
 export const DISPLAY_EXTERNAL_URLS = {
