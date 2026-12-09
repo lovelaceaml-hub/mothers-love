@@ -49,7 +49,7 @@ The nightly church data backup (a separate project on Anthony's Mac) copies ever
 2. **Church backup's cloud copy**: waits on Anthony in the church-data-backup project (merge its pull request 8, then the Google Drive sign in at the Mac). Until then the nightly Mac backup is the only copy. Status last checked 2026-11-11.
 3. **Saved TV playlist durations**: the code defaults are 60 seconds per screen and 180 for Garden; whether the saved live playlist still holds older durations was not read. Changing it is a Display Studio save for Anthony.
 4. **Open pull request #60** (account-neutral Drive paths in old run records and plans): most of the files it edits were removed from the tree on 2026-12-09, so it can be closed or rebased.
-5. **Tests parked on the cloud runner** (`tests/cloud-parked.ts`): five have no cause found yet, two of them covering the TV's fallback and refresh. A third complete browser run, needing Anthony's approval, would confirm a clean cloud run.
+5. **Tests parked on the cloud runner** (`tests/cloud-parked.ts`): four have no cause found yet, one of them covering the TV's refresh. The TV fallback journey's cause was found and fixed on 2026-12-09 (a snapshot body without recognitions crashed `V6DisplayExperience`); it stays parked until a cloud run passes. A third complete browser run, needing Anthony's approval, would confirm a clean cloud run.
 6. **Code left alone on purpose** (Plans 33 and 35): `PublicFeedProvider.tsx` and `V6DisplayExperience.tsx` stay long, because splitting them safely needs a clean complete browser run; the world's feed accepts only strong tags (moot while retired).
 7. **Repository size**: almost all of it is old screenshots in Git history. Shrinking it needs a history rewrite, which is Anthony's decision.
 

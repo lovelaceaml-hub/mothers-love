@@ -6,7 +6,7 @@ import QRCode from 'qrcode';
 import { CAMPAIGN_TAGLINE, CAMPAIGN_TITLE, EXPRESSIONS } from '@/lib/catalog';
 import type { DisplaySnapshot, Recognition } from '@/lib/contracts';
 import { api, ApiClientError } from '@/lib/client-api';
-import { parseDisplaySnapshotEtag, projectDisplaySnapshotHeartbeat } from '@/lib/display/snapshot-heartbeat';
+import { isDisplaySnapshot, parseDisplaySnapshotEtag, projectDisplaySnapshotHeartbeat } from '@/lib/display/snapshot-heartbeat';
 import { startVisiblePoll } from '@/lib/visible-poll';
 import { createPollingState, pollingMode, snapshotFreshnessRequired } from '@/lib/polling-schedule';
 import { fetchReactionCounts, type ReactionItem } from '@/components/feed/PublicFeedProvider';
@@ -101,18 +101,6 @@ function latestFirst(left: Recognition, right: Recognition): number {
   const rightTime = Date.parse(right.firstPublishedAt ?? right.createdAt);
   if (leftTime !== rightTime) return rightTime - leftTime;
   return right.id.localeCompare(left.id);
-}
-
-/** The fields the TV reads before anything else. A body without them is a failed read, not a snapshot. */
-function isDisplaySnapshot(value: unknown): value is DisplaySnapshot {
-  if (!value || typeof value !== 'object') return false;
-  const candidate = value as Partial<Record<keyof DisplaySnapshot, unknown>>;
-  const aggregate = candidate.aggregate as Record<string, unknown> | null | undefined;
-  return typeof candidate.serverTime === 'string'
-    && Array.isArray(candidate.recognitions)
-    && Boolean(candidate.settings) && typeof candidate.settings === 'object'
-    && Boolean(aggregate) && typeof aggregate === 'object'
-    && typeof aggregate?.periodStart === 'string' && Array.isArray(aggregate?.expressionCounts);
 }
 
 function eligibleRecognitions(snapshot: DisplaySnapshot | null, nowMs: number): Recognition[] {

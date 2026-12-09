@@ -500,7 +500,9 @@ test('stays visually stable through brief connecting glitches', async ({ page })
 });
 
 test('falls back after the color-polish API stays down for more than 60 seconds', async ({ page }) => {
-  parkedInCloud('it failed in the complete cloud run of 2026-11-12 and the cause is not found yet.');
+  // Cause found and fixed on 2026-12-09 (a757116): the fallback V6 view read this journey's
+  // { items: [] } body as a snapshot and crashed. Stays parked until a cloud run passes.
+  parkedInCloud('it failed in the complete cloud run of 2026-11-12: a snapshot body without recognitions crashed V6DisplayExperience, fixed on 2026-12-09 and awaiting a passing cloud run.');
   test.setTimeout(90_000);
   await page.route('**/api/**', route => fulfillJson(route, { items: [] }));
   const fixture = buildActiveDisplayFixture();
