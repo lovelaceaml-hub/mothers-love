@@ -1,12 +1,13 @@
 name: Checks
 
-# Every pull request into main gets the two quick checks: types and a production build.
-# Tests never start by themselves:
+# Every pull request into main (and every manual run) gets the fast checks: types,
+# code style, the complete unit suite (Vitest) and a production build.
+# Browser tests never start by themselves:
 #   - A pull request may name the test files tied to its change, on lines of its
 #     description that start with "Focused unit tests:" or "Focused browser tests:"
 #     (space separated test files under tests/ or src/, at most 12 each). Only those run.
 #   - "Run workflow" takes the same lists as unit_files / browser_files.
-#   - full_suite_approved runs the complete unit and browser suites. Tick it only with
+#   - full_suite_approved runs the complete browser suite (and the unit suite again). Tick it only with
 #     Anthony's explicit approval for that one run (his rule of 2026-10-17), and set
 #     full_suite_scope to the suite he named (unit, browser or both).
 on:
@@ -66,6 +67,8 @@ jobs:
       - run: npm run typecheck
       - name: Code style on the app's source
         run: npx eslint src
+      - name: Unit tests (complete Vitest suite)
+        run: npm test
       - name: Build without production credentials
         run: npm run build
 

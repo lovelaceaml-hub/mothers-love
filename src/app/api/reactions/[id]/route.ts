@@ -62,7 +62,6 @@ export async function PUT(request: NextRequest, context: Context) {
       response.headers.set("Retry-After", "60");
       return withReactionVary(response);
     }
-    if (code === "UNAVAILABLE") return withReactionVary(errorResult(503, "UNAVAILABLE"));
     return withReactionVary(errorResult(503, "UNAVAILABLE"));
   }
 

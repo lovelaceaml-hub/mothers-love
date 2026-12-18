@@ -1,11 +1,12 @@
 # Handoff: The Words of Mother's Love
 
-The current state on one page, as of 2026-12-09. What happened before is in [HISTORY.md](HISTORY.md); the rules are in [CONTRACT.md](CONTRACT.md) and [PROJECT-REFERENCE.md](PROJECT-REFERENCE.md).
+The current state on one page, as of 2026-12-18. What happened before is in [HISTORY.md](HISTORY.md); the rules are in [CONTRACT.md](CONTRACT.md) and [PROJECT-REFERENCE.md](PROJECT-REFERENCE.md).
 
 ## Now
 
-- Production is `main`, served at https://mothers-love.vercel.app. The last app change is pull request #61 (only bad language holds a recognition, merged 2026-12-01); pull requests #62 and #63 added migration 023 and its record.
-- The last deployment verified on Vercel is `dpl_BFoKZfmc7H73i1ARwSCRHJnXc7G3` (pull request #52, 2026-11-11). The merges since (#54, #56, #57, #58, #59, #61 to #63) deployed by push; their deployment ids are not recorded here.
+- Production is `main`, served at https://mothers-love.vercel.app. Pull request #67 added the moving notice on 2026-12-18; pull requests #62 and #63 added migration 023 and its record.
+- The last deployment verified on Vercel is `dpl_BFoKZfmc7H73i1ARwSCRHJnXc7G3` (pull request #52, 2026-11-11). Later merges deployed by push; their deployment ids are not recorded here.
+- The moving notice is hidden until `NEXT_PUBLIC_ML_MOVING_DATE` is set in Vercel to a date in YYYY-MM-DD format. It appears on pages other than the TV, its renderer and the retired world. The switch plan is in the lvzion-official project at `docs/mothers-love/SWITCH-PLAN.md`.
 - Migration 023 was applied 2026-12-01 at 20:47:58 UTC with its ledger row (SHA-256 `c4494c4c272d6c26f8f621637d291de6322d31b28921a2b3e4fdd5669b7be7b6`); `ml_needs_hold` is false for an ordinary phrase and true for bad language. The 4 held recognitions were published; the review inbox showed 0 waiting.
 - The 3D world is retired behind `WORLD_RETIRED` (`src/lib/world-retired.ts`); `/world` opens the home page.
 - On 2026-12-09 the repository was cleaned: documents condensed into this set, plans and run logs removed from the tree (kept in Git history), unused public files removed.
