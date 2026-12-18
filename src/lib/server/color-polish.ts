@@ -1,5 +1,4 @@
 import {
-  COLOR_POLISH_DURATIONS,
   COLOR_POLISH_REQUIRED_SCENES,
   COLOR_POLISH_SCENES,
   COLOR_POLISH_VERSION,
@@ -10,11 +9,10 @@ import {
   type ColorPolishScene,
   type ColorPolishSnapshot,
 } from "@/lib/color-polish/contracts";
-import type { Aggregate } from "@/lib/contracts";
+import { SUBMISSION_URL, type Aggregate } from "@/lib/contracts";
 import { endOfLosAngelesWeek, isoDateInLosAngeles, isIsoDate, startOfLosAngelesMonth, startOfLosAngelesWeek } from "./time";
 import { guardedPublicDisplayRead } from "./public-display-read";
 import { projectPublicDisplaySnapshot } from "./public-display";
-import { UUID_PATTERN } from "@/lib/uuid";
 
 export type ColorPolishQuery = {
   data: unknown;
@@ -22,16 +20,11 @@ export type ColorPolishQuery = {
   error: Error | null;
 };
 
-export type ColorPolishPresentationChanges = {
-  playlist?: ColorPolishPresentation["playlist"];
-};
-
 const MAX_TIMESTAMP_LENGTH = 64;
 const MAX_CALENDAR_DAYS = 31;
 const MIN_PRESENTATION_DURATION_SECONDS = 12;
 const MAX_PRESENTATION_DURATION_SECONDS = 180;
 const COLOR_POLISH_OPERATION_DEADLINE_MS = 8_000;
-const COLOR_POLISH_SUBMISSION_URL = "https://mothers-love.vercel.app/recognize";
 const AGGREGATE_KEYS = ["periodStart", "periodEnd", "recognitions", "expressionCounts", "expressionTotal", "revision"] as const;
 const PRESENTATION_KEYS = ["version", "enabled", "playlist"] as const;
 const PRESENTATION_ITEM_KEYS = ["id", "enabled", "durationSeconds"] as const;
@@ -47,10 +40,6 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
   const actual = Object.keys(value);
   return actual.length === keys.length && actual.every((key) => keys.includes(key));
-}
-
-function hasOnlyKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
-  return Object.keys(value).every((key) => keys.includes(key));
 }
 
 function parseTimestamp(value: unknown): number | null {
@@ -116,7 +105,7 @@ function projectCalendar(value: unknown, serverTimeMs: number): Aggregate[] | nu
   return output;
 }
 
-function projectPresentation(value: unknown, appendMissingOptional = true): ColorPolishPresentation | null {
+function projectPresentation(value: unknown): ColorPolishPresentation | null {
   if (!isPlainRecord(value) || !hasExactKeys(value, PRESENTATION_KEYS)) return null;
   if (value.version !== COLOR_POLISH_VERSION || typeof value.enabled !== "boolean" || !Array.isArray(value.playlist)) return null;
   if (value.playlist.length < COLOR_POLISH_REQUIRED_SCENES.length || value.playlist.length > COLOR_POLISH_SCENES.length) return null;
@@ -136,19 +125,7 @@ function projectPresentation(value: unknown, appendMissingOptional = true): Colo
   // saved before the screen existed, or before that SQL ran) it is appended with its
   // default entry, so the TV and the Studio always receive the full list.
   if (!COLOR_POLISH_REQUIRED_SCENES.every((scene) => seen.has(scene)) || !playlist.some((entry) => entry.enabled)) return null;
-  return { version: COLOR_POLISH_VERSION, enabled: value.enabled, playlist: appendMissingOptional ? normalizeColorPolishPlaylist(playlist) : playlist };
-}
-
-export function projectColorPolishPresentationChanges(value: unknown): ColorPolishPresentationChanges | null {
-  if (!isPlainRecord(value) || !hasOnlyKeys(value, ["playlist"]) || Object.keys(value).length === 0) return null;
-  const changes: ColorPolishPresentationChanges = {};
-  // A change request is stored exactly as sent (ten or eleven entries): nothing is
-  // appended here, so a ten entry playlist still saves against a database whose
-  // validator has not yet been replaced by database/014_color_polish_live_feed.sql.
-  const projected = projectPresentation({ version: COLOR_POLISH_VERSION, enabled: true, playlist: value.playlist }, false);
-  if (!projected) return null;
-  changes.playlist = projected.playlist;
-  return changes;
+  return { version: COLOR_POLISH_VERSION, enabled: value.enabled, playlist: normalizeColorPolishPlaylist(playlist) };
 }
 
 function projectGoal(value: unknown, currentWeek: Aggregate, serverTimeMs: number): ColorPolishGoal | null {
@@ -224,14 +201,11 @@ export function buildColorPolishGoal(previousCounts: readonly number[], currentC
   return calculateColorPolishGoal(selectLeastUsedExpression(previousCounts), currentCounts, weekStart, weekEnd);
 }
 
-export const selectWeeklyFocusExpression = selectLeastUsedExpression;
-export const deriveColorPolishGoal = buildColorPolishGoal;
-
 export function projectColorPolishSnapshot(value: unknown): ColorPolishSnapshot | null {
   if (!isPlainRecord(value) || value.ok !== true) return null;
   const base = projectPublicDisplaySnapshot(value);
   if (!base) return null;
-  if (base.submissionUrl !== COLOR_POLISH_SUBMISSION_URL) return null;
+  if (base.submissionUrl !== SUBMISSION_URL) return null;
   const serverTimeMs = parseTimestamp(base.serverTime);
   if (serverTimeMs === null) return null;
   const presentation = projectPresentation(value.presentation);
@@ -289,12 +263,3 @@ export async function queryColorPolishSnapshot(
   return read.error ? { data: null, error: read.error } : { ...read.value, error: null };
 }
 
-export const COLOR_POLISH_DEFAULT_PRESENTATION: ColorPolishPresentation = {
-  version: COLOR_POLISH_VERSION,
-  enabled: false,
-  playlist: COLOR_POLISH_SCENES.map((id) => ({ id, enabled: true, durationSeconds: COLOR_POLISH_DURATIONS[id] })),
-};
-
-export function isColorPolishRecognitionId(value: unknown): value is string {
-  return typeof value === "string" && UUID_PATTERN.test(value);
-}

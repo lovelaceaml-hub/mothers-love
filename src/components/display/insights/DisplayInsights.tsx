@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 
 import { EXPRESSIONS, expressionById } from '@/lib/catalog';
-import type { Aggregate, DisplayMotion, Recognition } from '@/lib/contracts';
+import type { DisplayMotion, Recognition } from '@/lib/contracts';
 
 import {
   connectedRecognitions,
@@ -304,24 +304,5 @@ export function SharedExpression({ recognitions, expressionId, className, elapse
         <EmptyState title="A shared expression will bloom here." message="The next verified snapshot will bring connected recognitions into view." />
       )}
     </section>
-  );
-}
-
-export type DisplayInsightsProps = InsightMotionProps & {
-  aggregate: Aggregate | null | undefined;
-  recognitions: readonly Recognition[] | null | undefined;
-  expressionId?: number | null;
-  screen?: DisplayInsightScreen;
-};
-
-export type DisplayInsightScreen = 'impact' | 'expressions' | 'shared-expression';
-
-export function DisplayInsights({ aggregate, recognitions, expressionId, screen = 'impact', className, elapsedMs, motion = 'standard' }: DisplayInsightsProps) {
-  return (
-    <div className={joinClasses(styles.insights, className)} data-testid="display-insights">
-      {screen === 'impact' ? <MonthlyImpact aggregate={aggregate} elapsedMs={elapsedMs} motion={motion} /> : null}
-      {screen === 'expressions' ? <NineExpressions elapsedMs={elapsedMs} motion={motion} /> : null}
-      {screen === 'shared-expression' ? <SharedExpression recognitions={recognitions} expressionId={expressionId} elapsedMs={elapsedMs} motion={motion} /> : null}
-    </div>
   );
 }

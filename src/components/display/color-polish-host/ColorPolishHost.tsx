@@ -507,5 +507,3 @@ export function ColorPolishHost() {
   }
   return <SafeDisplay phase={phase} />;
 }
-
-export default ColorPolishHost;

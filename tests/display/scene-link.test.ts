@@ -148,8 +148,8 @@ describe('the production gate, end to end', () => {
     for (const value of ['false', '1', 'TRUE', '']) {
       vi.stubEnv('COLOR_POLISH_PREVIEW_BUILD', value);
       vi.resetModules();
-      const module = await import('@/components/display/color-polish/renderer');
-      expect(module.COLOR_POLISH_PREVIEW_BUILD).toBe(false);
+      const renderer = await import('@/components/display/color-polish/renderer');
+      expect(renderer.COLOR_POLISH_PREVIEW_BUILD).toBe(false);
     }
     vi.stubEnv('COLOR_POLISH_PREVIEW_BUILD', 'true');
     vi.resetModules();

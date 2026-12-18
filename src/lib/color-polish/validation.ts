@@ -8,13 +8,13 @@ import {
 } from './contracts';
 import {
   DISPLAY_EXTERNAL_URLS,
+  SUBMISSION_URL,
   type Aggregate,
   type DisplaySettings,
   type Recognition,
 } from '@/lib/contracts';
 import { UUID_PATTERN } from '@/lib/uuid';
 
-const SUBMISSION_URL = 'https://mothers-love.vercel.app/recognize';
 const MAX_RECOGNITIONS = 1_000;
 const MAX_DAYS = 31;
 
@@ -96,7 +96,7 @@ function recognition(value: unknown, serverTime: string): Recognition | null {
   return { id: value.id, recipient: value.recipient, message: value.message, expressionIds: [...value.expressionIds], createdAt: value.createdAt, firstPublishedAt: value.firstPublishedAt, expiresAt: value.expiresAt, version: value.version, status: 'published', featured: value.featured };
 }
 
-function presentation(value: unknown, appendMissingOptional = true): ColorPolishPresentation | null {
+function presentation(value: unknown): ColorPolishPresentation | null {
   if (!record(value) || !exact(value, ['version', 'enabled', 'playlist']) || value.version !== COLOR_POLISH_VERSION || typeof value.enabled !== 'boolean' || !Array.isArray(value.playlist) || value.playlist.length < COLOR_POLISH_REQUIRED_SCENES.length || value.playlist.length > COLOR_POLISH_SCENES.length) return null;
   const seen = new Set<string>();
   const playlist = value.playlist.map((entry) => {
@@ -108,7 +108,7 @@ function presentation(value: unknown, appendMissingOptional = true): ColorPolish
   // live-feed screen may be absent (a playlist saved before it existed) and is then
   // appended with its default entry.
   if (playlist.some((entry) => entry === null) || !COLOR_POLISH_REQUIRED_SCENES.every((scene) => seen.has(scene)) || !playlist.some((entry) => entry?.enabled)) return null;
-  return { version: COLOR_POLISH_VERSION, enabled: value.enabled, playlist: appendMissingOptional ? normalizeColorPolishPlaylist(playlist as ColorPolishPresentation['playlist']) : playlist as ColorPolishPresentation['playlist'] };
+  return { version: COLOR_POLISH_VERSION, enabled: value.enabled, playlist: normalizeColorPolishPlaylist(playlist as ColorPolishPresentation['playlist']) };
 }
 
 function insightAggregate(value: unknown, start: string, end: string): Aggregate | null {
@@ -163,11 +163,3 @@ export function validateColorPolishSnapshot(value: unknown): ColorPolishSnapshot
   if (goal.value !== currentWeek.expressionCounts[expressionId - 1] || goal.target !== target || goal.achieved !== goal.value >= goal.target || baseAggregate.periodStart !== month.periodStart || baseAggregate.periodEnd !== month.periodEnd || baseAggregate.recognitions !== month.recognitions || baseAggregate.expressionTotal !== month.expressionTotal || baseAggregate.revision !== month.revision || baseAggregate.expressionCounts.some((count, index) => count !== month.expressionCounts[index])) return null;
   return { serverTime, revision: value.revision, recognitions: recognitions as Recognition[], aggregate: baseAggregate, settings: displaySettings, submissionUrl: value.submissionUrl, cursor: value.cursor, sync: value.sync, arrivals: arrivals as ColorPolishSnapshot['arrivals'], presentation: displayPresentation, insights: { calendar: insightValue.calendar as Aggregate[], currentWeek, previousWeek, month, campaign, goal: { weekStart: goal.weekStart as string, weekEnd: goal.weekEnd as string, expressionId, value: goal.value as number, target: goal.target as number, achieved: goal.achieved } } };
 }
-
-export function validateColorPolishPresentationChanges(value: unknown): ColorPolishPresentation['playlist'] | null {
-  if (!record(value) || !only(value, ['playlist']) || !Array.isArray(value.playlist)) return null;
-  const projected = presentation({ version: COLOR_POLISH_VERSION, enabled: true, playlist: value.playlist }, false);
-  return projected?.playlist ?? null;
-}
-
-export { SUBMISSION_URL as COLOR_POLISH_SUBMISSION_URL };

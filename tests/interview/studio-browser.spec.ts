@@ -2,7 +2,6 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 import { studioSnapshot, studioSettings } from './studio-fixtures';
 import { parkedInCloud } from '../cloud-parked';
 
-const syntheticSupabaseUrl = 'https://synthetic.supabase.invalid';
 const syntheticToken = 'synthetic-access-token';
 
 const settings = (overrides: Record<string, unknown> = {}) => ({
@@ -34,22 +33,6 @@ const overview = (overrides: Record<string, unknown> = {}) => ({
     revision: 8,
   },
   settings: settings(),
-  ...overrides,
-});
-
-const recognition = (overrides: Record<string, unknown> = {}) => ({
-  id: 'synthetic-recognition',
-  recipient: 'Mina K.',
-  message: 'Thank you for being there.',
-  expressionIds: [2, 8],
-  createdAt: '2026-09-08T08:00:00.000Z',
-  firstPublishedAt: '2026-09-08T08:00:00.000Z',
-  expiresAt: '2026-09-15T08:00:00.000Z',
-  version: 3,
-  status: 'published',
-  featured: false,
-  submittedName: 'Synthetic Sender',
-  reason: null,
   ...overrides,
 });
 

@@ -2,12 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildColorPolishGoal,
   calculateColorPolishGoal,
-  projectColorPolishPresentationChanges,
   projectColorPolishSnapshot,
   selectLeastUsedExpression,
 } from "@/lib/server/color-polish";
 import { COLOR_POLISH_DURATIONS, COLOR_POLISH_SCENES, normalizeColorPolishPlaylist } from "@/lib/color-polish/contracts";
-import { validateColorPolishHeartbeat, validateColorPolishPresentationChanges, validateColorPolishSnapshot } from "@/lib/color-polish/validation";
+import { validateColorPolishHeartbeat, validateColorPolishSnapshot } from "@/lib/color-polish/validation";
 
 const settings = {
   version: 7,
@@ -183,16 +182,6 @@ describe("Color Polish projection", () => {
   });
 });
 
-describe("Color Polish presentation patch projection", () => {
-  it("accepts only allowlisted patch fields and the 180 second Garden preset", () => {
-    expect(projectColorPolishPresentationChanges({ playlist: presentation.playlist })).toEqual({ playlist: presentation.playlist });
-    expect(projectColorPolishPresentationChanges({ enabled: true })).toBeNull();
-    expect(projectColorPolishPresentationChanges({ internalSecret: "drop" })).toBeNull();
-    expect(projectColorPolishPresentationChanges({ playlist: presentation.playlist.map((item) => ({ ...item, durationSeconds: 11 })) })).toBeNull();
-    expect(projectColorPolishPresentationChanges({ playlist: presentation.playlist.map((item) => ({ ...item, durationSeconds: 181 })) })).toBeNull();
-  });
-});
-
 // Plan 17 Lane 13: the optional eleventh screen, slug live-feed. These are the
 // compatibility proofs for database/014_color_polish_live_feed.sql.
 describe("Color Polish live-feed playlist compatibility", () => {
@@ -245,13 +234,6 @@ describe("Color Polish live-feed playlist compatibility", () => {
     }
     expect(project(withLiveFeed)).not.toBeNull();
     expect(validate(withLiveFeed)).not.toBeNull();
-  });
-
-  it("stores a change request exactly as sent, so ten entries still save against the old validator", () => {
-    expect(projectColorPolishPresentationChanges({ playlist: ten })).toEqual({ playlist: ten });
-    expect(projectColorPolishPresentationChanges({ playlist: [...ten, liveFeedDefault] })).toEqual({ playlist: [...ten, liveFeedDefault] });
-    expect(validateColorPolishPresentationChanges({ playlist: ten })).toEqual(ten);
-    expect(validateColorPolishPresentationChanges({ playlist: [...ten, liveFeedDefault] })).toEqual([...ten, liveFeedDefault]);
   });
 
   it("normalizes without changing the saved entries or their order", () => {

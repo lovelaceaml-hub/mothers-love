@@ -4,12 +4,9 @@ import { looping } from "../kit/kit-clips";
 import { kitMaterialWords } from "../kit/kit-materials";
 import { softDot, studyGlow, studySilk } from "./study-materials";
 import {
-  type StageEffects,
   type ArrivalStage,
   type StageContext,
   PEARL_Y,
-  PEARL_R,
-  BEAM_Y,
   CAMERA_AZIMUTH,
   STAGE_KIT,
   STAGE_PLACEMENT,

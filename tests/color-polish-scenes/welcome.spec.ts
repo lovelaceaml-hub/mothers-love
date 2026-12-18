@@ -109,7 +109,7 @@ test('bubbles stay circular through motion', async ({ page }) => {
     await freshPage.close();
   }
 
-  const { frame, page: studioPage } = await openStudioScene(page, 'welcome', 14000);
+  const { page: studioPage } = await openStudioScene(page, 'welcome', 14000);
   const replayButton = studioPage.getByTestId('color-polish-studio').getByRole('button', { name: 'Replay' });
   await replayButton.click();
 

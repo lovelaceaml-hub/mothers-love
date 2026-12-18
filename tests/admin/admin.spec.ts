@@ -1,7 +1,6 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const syntheticSupabaseUrl = 'https://synthetic.supabase.invalid';
 const syntheticToken = 'synthetic-access-token';
 
 const settings = (overrides: Record<string, unknown> = {}) => ({

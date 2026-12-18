@@ -9,8 +9,7 @@ import { studyTerrace } from "./study-geometry";
 import { studyTvPage } from "./tv-page";
 import {
   KIT_ZONE_LAYOUTS, KIT_DETAIL_DISTANCE, KIT_LOD_DISTANCE, kitPeopleDistance, LILY_BUDS,
-  type Role, type Lod, type FrameUpdate, type LodItem, type DistrictState, type Baked,
-  type InstancedBaked, type ZoneStats,
+  type Role, type Lod, type FrameUpdate, type DistrictState, type ZoneStats,
 } from "./kit-district-measures";
 import { kitLayoutPieces } from "./kit-district-pieces";
 import {
@@ -81,7 +80,6 @@ export function applyKitLayouts(context: DesignKitContext, layouts: readonly Zon
   } = kitLayoutPieces(context, materials, updates);
   const triangles = (geometry: T.BufferGeometry, instances = 1) => ((geometry.index ? geometry.index.count : geometry.getAttribute("position").count) / 3) * instances;
   const selected = () => (typeof scene.userData.studyExpression === "number" ? (scene.userData.studyExpression as number) : -1);
-  const invalidate = () => scene.userData.invalidate?.();
 
   for (const layout of layouts) {
     const district = context.districts.get(layout.zone);

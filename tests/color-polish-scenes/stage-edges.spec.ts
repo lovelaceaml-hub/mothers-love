@@ -468,7 +468,6 @@ for (const width of WIDTHS) {
 
       // Recorded counts for the lane record. Every scene must have been measured.
       expect(Object.keys(seen)).toHaveLength(TEN_SCENES.length);
-      // eslint-disable-next-line no-console
       console.log(`stage-edges ${width} crossers`, JSON.stringify(seen));
     });
 
@@ -513,7 +512,6 @@ for (const width of WIDTHS) {
       }
 
       expect(Object.values(counts).reduce((sum, value) => sum + value, 0)).toBeGreaterThan(0);
-      // eslint-disable-next-line no-console
       console.log(`stage-edges ${width} element counts`, JSON.stringify(counts));
     });
     test(`the stage never paints a pixel of the header band or the feed rail band, at every checkpoint, at ${width}`, async ({ page }) => {
@@ -549,7 +547,6 @@ for (const width of WIDTHS) {
         // The comparison can fail: hiding the stage must change the stage's own rows.
         expect(differing.stage, `scene ${slug} at ${ms} ms: hiding the stage changed nothing`).toBeGreaterThan(1000);
       }
-      // eslint-disable-next-line no-console
       console.log(`stage-edges ${width} stage paint per band`, JSON.stringify(recorded));
     });
 

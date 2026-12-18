@@ -4,7 +4,6 @@ import { looping } from "../kit/kit-clips";
 import { kitMaterialWords } from "../kit/kit-materials";
 import { softDot, sparklePoints } from "./study-materials";
 import {
-  type StageEffects,
   type ArrivalStage,
   type StageContext,
   PEARL_CENTRE,

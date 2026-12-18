@@ -1,6 +1,4 @@
-import type { AdminAuditEntry, AdminRecognition, DisplaySettings } from '@/lib/contracts';
-
-export type AdminRole = 'owner' | 'moderator';
+import type { AdminAuditEntry, AdminRecognition } from '@/lib/contracts';
 
 export type ActionKind =
   | 'edit'
@@ -11,22 +9,6 @@ export type ActionKind =
   | 'feature'
   | 'unfeature'
   | 'delete';
-
-export type AdminCapabilities = {
-  canInvite: boolean;
-  canRevoke: boolean;
-  canPairDevices: boolean;
-  canDelete: boolean;
-  canChangeCollection: boolean;
-};
-
-export const capabilitiesFor = (role: AdminRole): AdminCapabilities => ({
-  canInvite: role === 'owner',
-  canRevoke: role === 'owner',
-  canPairDevices: role === 'owner',
-  canDelete: role === 'owner',
-  canChangeCollection: role === 'owner',
-});
 
 export const isExpired = (expiresAt: string, now = Date.now()): boolean =>
   new Date(expiresAt).getTime() <= now;
@@ -230,28 +212,6 @@ export const validateEditorDraft = (draft: {
   return errors;
 };
 
-export const reconcileEditor = (
-  local: AdminRecognition,
-  latest: AdminRecognition,
-): { changed: boolean; local: AdminRecognition; latest: AdminRecognition } => ({
-  changed: local.version !== latest.version,
-  local,
-  latest,
-});
-
-export const displaySettingChanges = (
-  current: DisplaySettings,
-  next: Partial<DisplaySettings>,
-): Partial<DisplaySettings> => {
-  const changes: Partial<DisplaySettings> = {};
-  for (const [key, value] of Object.entries(next)) {
-    if (current[key as keyof DisplaySettings] !== value) {
-      (changes as Record<string, unknown>)[key] = value;
-    }
-  }
-  return changes;
-};
-
 export const periodLabel = (period: 'week' | 'month' | 'all' | 'custom'): string => {
   switch (period) {
     case 'week':
@@ -265,32 +225,4 @@ export const periodLabel = (period: 'week' | 'month' | 'all' | 'custom'): string
     default:
       return period;
   }
-};
-
-export type AckState = 'saved' | 'pending' | 'applied';
-
-export const ackLabel = (state: AckState, browserApplied: boolean): string => {
-  if (state === 'pending') return 'Pending delivery';
-  if (state === 'saved') return 'Unsaved changes';
-  return browserApplied ? 'Applied by browser' : 'Saved';
-};
-
-export const makeAggregateCsv = (aggregate: {
-  periodStart: string;
-  periodEnd: string;
-  recognitions: number;
-  expressionCounts: number[];
-  expressionTotal: number;
-}): string => {
-  const header = 'period_start,period_end,recognitions,expression_total,expression_1,expression_2,expression_3,expression_4,expression_5,expression_6,expression_7,expression_8,expression_9';
-  const row = [
-    aggregate.periodStart,
-    aggregate.periodEnd,
-    aggregate.recognitions,
-    aggregate.expressionTotal,
-    ...aggregate.expressionCounts.slice(0, 9),
-  ]
-    .map((value) => `"${String(value).replaceAll('"', '""')}"`)
-    .join(',');
-  return `${header}\n${row}\n`;
 };

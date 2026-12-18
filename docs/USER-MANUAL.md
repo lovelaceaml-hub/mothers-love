@@ -1,10 +1,10 @@
 # Using The Words of Mother's Love
 
 ## Read recognitions
-Open the [home page](https://mothers-love.vercel.app) to see recent recognitions. New messages appear automatically. Scroll the recent recognitions box to read the latest 100, then choose Show older recognitions at the bottom to add 100 older ones at a time, back to the first recognition. Tap a heart to like a recognition, or tap it again to remove your like. No sign-in is needed. Choose Share a recognition to open the form. At the bottom, Admin opens sign-in and TV View opens the public display directly. Use Pause animation to stop decorative movement.
+Open the [home page](https://mothers-love.vercel.app) to see recent recognitions. New messages appear automatically. Scroll the recent recognitions box to read the latest 100, then choose Show older recognitions at the bottom to add 100 older ones at a time, back to the first recognition. Tap the heart at the top right of a card to like a recognition, or tap it again to remove your like; the number is the confirmed count. No sign-in is needed. Choose Share a recognition to open the form. At the bottom, Admin opens sign-in and TV View opens the public display directly. Use Pause animation to stop decorative movement.
 
 ## Share a recognition
-Open the [recognition form](https://mothers-love.vercel.app/recognize). Enter your name and the recipient's name. Read the explanations beneath each expression, select the ones that fit, and write your message. Each expression has its own row. Selected expressions turn gold and show a checkmark. Preview it, then send it. Your submitted name is visible only to administrators.
+Open the [recognition form](https://mothers-love.vercel.app/recognize). Enter your name and the recipient's name. Read the explanations beneath each expression, select the ones that fit, and write your message. Each expression has its own row. Selected expressions turn gold and show a checkmark. Preview it, then send it. Your submitted name is visible only to administrators. If you leave the page before sending, what you wrote stays in that browser tab; choose Start over to clear it.
 
 Keep contact information and private details out of your message. If sending fails, keep the tab open and try again. A message received for review will appear only after approval.
 
@@ -29,10 +29,10 @@ The recognitions list shows every submission, oldest first, numbered in the orde
 | Feature | Gives a message more attention on the TV |
 | Permanent delete | Removes the message permanently; only the Owner can do this |
 
-If another admin changes a message while you are editing, review their changes before saving again. [Insights](https://mothers-love.vercel.app/admin/insights) shows campaign totals and lets you download a summary.
+Open a recognition to see its likes, when it last changed and the history of admin actions on it. If another admin changes a message while you are editing, review their changes before saving again. [Insights](https://mothers-love.vercel.app/admin/insights) shows campaign totals and lets you download a summary.
 
 ## Open TV View
-Open [TV View](https://mothers-love.vercel.app/display) on the TV browser. No account or code is needed. Check the text from the viewing distance and scan the QR code with your phone. The TV shows eleven screens in turn, including Live Recognitions. To move to the next screen, click or tap the TV, or press the right arrow or the space bar.
+Open [TV View](https://mothers-love.vercel.app/display) on the TV browser. No account or code is needed. Check the text from the viewing distance and scan the QR code with your phone; it opens the home page. The TV shows eleven screens in turn, including [Live Recognitions](https://mothers-love.vercel.app/display?scene=live-feed). To move to the next screen, click or tap the TV, or press the right arrow or the space bar.
 
 For a screen that only shows the TV, open [TV View in kiosk mode](https://mothers-love.vercel.app/display?kiosk=1) and press Enter full screen; the screen stays awake where the browser allows it. On an Android device, open TV View and use the browser's install option to add it as an app; the installed TV View opens full screen in landscape.
 
@@ -43,29 +43,14 @@ The Recognition Garden shows live recognitions as animated bubbles. New recognit
 ## Manage access
 The Owner uses [Settings and access](https://mothers-love.vercel.app/admin/settings) to invite moderators or remove account access. Moderators can manage recognitions and everyday display controls. Keep your password private.
 
-Heart controls appear at the top right of recognition cards. Tap the heart to like a recognition, or tap it again to remove your like. The number shows the confirmed count.
-
 ## Preview and arrange the TV program
 
 Open [Display Studio](https://mothers-love.vercel.app/admin/display). Choose any of the eleven screen tabs and press Play or Replay. Safe sample is the default; Current approved explicitly loads public display content and clears it if verification fails or the content expires. Tempo, effects and timing preview your unsaved choices. Save display settings applies them to the TV on refresh.
 
-On [TV View](https://mothers-love.vercel.app/display), use Enable chimes on this screen once if the browser requires a sound gesture. Studio volume and event toggles still control sound. Pause also stops decorative motion. Long circle messages move to reveal their complete text, with dedicated reading pages as well. All nine Spotlight and Daily Practice expressions and all three One Kind Word lines rotate fairly. Home, school and work appear in sequence.
+The campaign song plays softly behind [TV View](https://mothers-love.vercel.app/display). Browsers start sound only after a tap or a key press, so tap the TV once (or press Enter full screen in kiosk mode). The speaker button in the corner turns the music on or off for that screen, and the screen remembers the choice.
 
-The latest owner choice keeps all selected effects active. The app does not automatically reduce effects. Actual TV speed, room audio and a real phone scan remain hardware checks, outside the selected software-only proof.
+Long messages move or turn pages to show their complete text. Selected effects stay active; the app does not reduce them by itself. How the real TV looks, sounds and scans is checked on the hardware, not by the software tests.
 
 ## The 3D world
 
-The [3D world](https://mothers-love.vercel.app/world) is its own page beside the TV View. It never replaces the [TV View](https://mothers-love.vercel.app/display) and is never part of the TV program: each screen shows one or the other, chosen by its address. To find it without typing, open [Display controls](https://mothers-love.vercel.app/admin/display) and choose **open the 3D world** at the bottom of the page.
-
-The page opens the way a TV should show it: the camera tours thirteen places of kindness, recognitions float in the world as pearls, a ticker along the bottom lists the latest recognitions, and the QR code invites people to share one. It shows the same published recognitions and follows the same owner settings as the TV View: Quiet, Neutral, Pause arrivals, Pause rotation and Still all apply, and Quiet or Neutral clears every recognition from the world at once. With Still, or on a screen set to reduce motion, the ticker is hidden, because a ticker that cannot move would cut messages off at the edge of the screen; the pearls still show every word. Submitted names never appear.
-
-Useful addresses:
-
-| Address | What it shows |
-| --- | --- |
-| [/world](https://mothers-love.vercel.app/world) | The TV tour with live recognitions |
-| [/world?source=sample](https://mothers-love.vercel.app/world?source=sample) | The same tour with fictional sample recognitions, labelled Sample recognitions and Fictional sample |
-| [/world?view=explore](https://mothers-love.vercel.app/world?view=explore) | The explorer: the world map, Read recognitions, Hold this recognition, Fullscreen and **Settings** |
-| [/world?art=cinematic](https://mothers-love.vercel.app/world?art=cinematic) or [/world?art=classic](https://mothers-love.vercel.app/world?art=classic) | The two earlier looks, kept as fallbacks |
-
-**Picture quality** starts on Automatic, which steps the picture down if the screen cannot keep up. In the explorer, Settings also offers High and Low. The old preview address, `/display/world-preview`, still works and moves to `/world`.
+The 3D world is retired for now: its address opens the home page. It can return later as its own page beside TV View.

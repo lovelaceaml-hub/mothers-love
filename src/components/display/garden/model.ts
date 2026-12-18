@@ -10,32 +10,15 @@ export type GardenRecognition = Pick<
   'id' | 'recipient' | 'message' | 'expressionIds' | 'createdAt' | 'firstPublishedAt' | 'featured'
 >;
 
-/** Aggregate values used by the public milestone and summary scenes. */
+/** Aggregate values used by the public summary scenes. */
 export type GardenAggregate = Pick<Aggregate, 'periodStart' | 'periodEnd' | 'recognitions' | 'expressionCounts' | 'expressionTotal'>;
 
 export type GardenDetailTier = 'compact' | 'standard' | 'detailed';
 export type GardenEntryTreatment = 'seed' | 'ribbon' | 'bloom';
-export type GardenArrivalMode = 'individual' | 'grouped';
 export type GardenDecorationLevel = 'full' | 'soft' | 'minimal';
-export type GardenReconnectStatus = 'connected' | 'reconnecting' | 'offline-safe';
 
 export const GARDEN_POOL_CAP = 12;
 export const GARDEN_NEWEST_WINDOW_MS = 8_000;
-export const GARDEN_GROUP_ARRIVAL_THRESHOLD = 10;
-export const GARDEN_MILESTONE_INTERVAL = 25;
-export const GARDEN_RECONNECT_GRACE_MS = 60_000;
-
-export interface GardenPoolState {
-  activeIds: readonly string[];
-  presentationHistory: Readonly<Record<string, number>>;
-  rotation: number;
-}
-
-export interface GardenReconnectMemory {
-  status: GardenReconnectStatus;
-  records: readonly GardenRecognition[];
-  lastSuccessfulAtMs: number | null;
-}
 
 export interface GardenDecoration {
   sparkles: boolean;
@@ -132,64 +115,11 @@ export function selectFairGarden(
   return fairGardenOrder(unique, presentationHistory).slice(0, resolveGardenAmount(amount, unique.length));
 }
 
-/**
- * Advance one fair rotation. Unseen records have priority, then records with
- * the oldest presentation timestamp. This is deterministic and testable.
- */
-export function rotateGardenPool(
-  state: GardenPoolState,
-  records: readonly GardenRecognition[],
-  amount: DisplayGardenAmount | undefined,
-  nowMs: number,
-): GardenPoolState {
-  const unique = uniqueRecords(records);
-  const limit = resolveGardenAmount(amount, unique.length);
-  const ordered = fairGardenOrder(unique, state.presentationHistory);
-  const activeIds = ordered.slice(0, limit).map((record) => record.id);
-  const presentationHistory = { ...state.presentationHistory };
-  for (const id of activeIds) presentationHistory[id] = nowMs;
-  return {
-    activeIds,
-    presentationHistory,
-    rotation: state.rotation + 1,
-  };
-}
-
-/** Retain valid cards and fill newly available slots without retiring content. */
-export function reconcileGardenPool(
-  state: GardenPoolState,
-  records: readonly GardenRecognition[],
-  amount: DisplayGardenAmount | undefined,
-): GardenPoolState {
-  const unique = uniqueRecords(records);
-  const byId = new Map(unique.map((record) => [record.id, record]));
-  const limit = resolveGardenAmount(amount, unique.length);
-  const retained = state.activeIds.filter((id) => byId.has(id)).slice(0, limit);
-  const retainedSet = new Set(retained);
-  const replacements = fairGardenOrder(unique, state.presentationHistory)
-    .filter((record) => !retainedSet.has(record.id))
-    .slice(0, Math.max(0, limit - retained.length))
-    .map((record) => record.id);
-  return { ...state, activeIds: [...retained, ...replacements] };
-}
-
-export function createGardenPoolState(): GardenPoolState {
-  return { activeIds: [], presentationHistory: {}, rotation: 0 };
-}
-
 export function detailTierFor(record: GardenRecognition): GardenDetailTier {
   const length = graphemeUnits(record.message).length;
   if (length <= 120) return 'compact';
   if (length <= 300) return 'standard';
   return 'detailed';
-}
-
-export function gardenMessagePreview(record: GardenRecognition, tier = detailTierFor(record)): string {
-  const limits: Record<GardenDetailTier, number> = { compact: 90, standard: 180, detailed: 280 };
-  const units = graphemeUnits(record.message);
-  const limit = limits[tier];
-  if (units.length <= limit) return record.message;
-  return `${units.slice(0, limit).join('').trimEnd()}...`;
 }
 
 export function newestGardenId(records: readonly GardenRecognition[]): string | null {
@@ -219,25 +149,6 @@ export function entryTreatmentFor(index: number, rotation = 0): GardenEntryTreat
   return GARDEN_ENTRY_TREATMENTS[(safeIndex + safeRotation) % GARDEN_ENTRY_TREATMENTS.length];
 }
 
-export function arrivalModeFor(count: number): GardenArrivalMode {
-  return count >= GARDEN_GROUP_ARRIVAL_THRESHOLD ? 'grouped' : 'individual';
-}
-
-export function milestoneThresholdsThrough(approvalTotal: number): number[] {
-  const total = Math.max(0, Math.floor(approvalTotal));
-  const thresholds: number[] = [];
-  for (let threshold = GARDEN_MILESTONE_INTERVAL; threshold <= total; threshold += GARDEN_MILESTONE_INTERVAL) {
-    thresholds.push(threshold);
-  }
-  return thresholds;
-}
-
-export function nextCollectiveMilestone(approvalTotal: number, celebrated: readonly number[] = []): number | null {
-  const celebratedSet = new Set(celebrated);
-  const pending = milestoneThresholdsThrough(approvalTotal).filter((threshold) => !celebratedSet.has(threshold));
-  return pending.length ? pending[pending.length - 1] : null;
-}
-
 /** Disable decoration in a content-preserving order when the frame budget tightens. */
 export function adaptGardenDecoration(
   level: GardenDecorationLevel,
@@ -246,65 +157,4 @@ export function adaptGardenDecoration(
   if (level === 'minimal') return { ...requested, sparkles: false, background: false };
   if (level === 'soft') return { ...requested, sparkles: false };
   return { ...requested };
-}
-
-export function splitGardenMessage(message: string, maxGraphemes = 180, maxLines = 7): string[] {
-  const units = graphemeUnits(message);
-  if (!units.length) return [''];
-  const pages: string[] = [];
-  let cursor = 0;
-  const safeGraphemes = Math.max(1, Math.floor(maxGraphemes));
-  const safeLines = Math.max(1, Math.floor(maxLines));
-  while (cursor < units.length) {
-    let end = cursor;
-    let newlineCount = 0;
-    while (end < units.length && end - cursor < safeGraphemes) {
-      const unit = units[end];
-      if (unit === '\n' && newlineCount >= safeLines) break;
-      end += 1;
-      if (unit === '\n') newlineCount += 1;
-      if (newlineCount >= safeLines) break;
-    }
-    if (end === cursor) end += 1;
-    if (end < units.length && newlineCount < safeLines) {
-      const whitespace = units.slice(cursor, end).reduce(
-        (last, unit, index) => (/\s/u.test(unit) ? cursor + index : last),
-        -1,
-      );
-      if (whitespace > cursor + Math.floor(safeGraphemes * 0.55)) end = whitespace + 1;
-    }
-    pages.push(units.slice(cursor, end).join(''));
-    cursor = end;
-  }
-  return pages;
-}
-
-export function createGardenReconnectMemory(records: readonly GardenRecognition[] = [], nowMs: number | null = null): GardenReconnectMemory {
-  return { status: 'connected', records: [...records], lastSuccessfulAtMs: nowMs };
-}
-
-export function gardenReconnectSucceeded(
-  memory: GardenReconnectMemory,
-  records: readonly GardenRecognition[],
-  nowMs: number,
-): GardenReconnectMemory {
-  return { status: 'connected', records: [...records], lastSuccessfulAtMs: nowMs };
-}
-
-/**
- * Reconnect memory is intentionally RAM-only. It keeps the last safe public
- * projection during the short grace interval, then clears it.
- */
-export function gardenReconnectUnavailable(
-  memory: GardenReconnectMemory,
-  nowMs: number,
-  graceMs = GARDEN_RECONNECT_GRACE_MS,
-): GardenReconnectMemory {
-  const lastSuccessfulAtMs = memory.lastSuccessfulAtMs;
-  const withinGrace = lastSuccessfulAtMs !== null && nowMs - lastSuccessfulAtMs < Math.max(0, graceMs);
-  return {
-    status: withinGrace ? 'reconnecting' : 'offline-safe',
-    records: withinGrace ? memory.records : [],
-    lastSuccessfulAtMs,
-  };
 }

@@ -1,4 +1,4 @@
-import { durationFor } from '@/lib/display/coordinator';
+import { durationFor } from '@/lib/display/screen-duration';
 import {
   DEFAULT_DISPLAY_EFFECTS,
   DEFAULT_DISPLAY_PLAYLIST,
@@ -316,10 +316,6 @@ export function previewEffects(settings: DisplaySettings): PreviewDecoration {
   };
 }
 
-export function previewSound(settings: DisplaySettings): DisplaySound {
-  return { ...DEFAULT_DISPLAY_SOUND, ...(settings.sound ?? {}) };
-}
-
 export function previewTempo(settings: DisplaySettings): 'calm' | 'standard' | 'lively' {
   if (settings.tempo === 'calm' || settings.tempo === 'slow' || settings.tempo === 'gentle') return 'calm';
   if (settings.tempo === 'lively' || settings.tempo === 'fast') return 'lively';
@@ -329,16 +325,6 @@ export function previewTempo(settings: DisplaySettings): 'calm' | 'standard' | '
 export function previewMotion(settings: DisplaySettings): DisplayMotion {
   if (settings.motion === 'still') return 'still';
   return previewTempo(settings);
-}
-
-function tempoMultiplier(tempo: 'calm' | 'standard' | 'lively'): number {
-  if (tempo === 'calm') return 1.25;
-  if (tempo === 'lively') return 0.85;
-  return 1;
-}
-
-function graphemeLength(value: string): number {
-  return graphemeCount(value);
 }
 
 export function previewDurationMs(screen: DisplayScreenId, settings: DisplaySettings, snapshot: PublicPreviewSnapshot | null): number {

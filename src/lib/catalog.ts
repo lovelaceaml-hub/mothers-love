@@ -3,11 +3,6 @@ import type { Expression } from "@/lib/contracts";
 export const CAMPAIGN_TITLE = "THE WORDS OF MOTHER'S LOVE";
 export const CAMPAIGN_TAGLINE = "Where a mother's love resides, peace abides.";
 
-// Short aliases keep the title and tagline convenient for display code while the
-// campaign-prefixed exports make their meaning explicit at call sites.
-export const TITLE = CAMPAIGN_TITLE;
-export const TAGLINE = CAMPAIGN_TAGLINE;
-
 export const EXPRESSIONS: readonly Expression[] = [
   {
     id: 1,

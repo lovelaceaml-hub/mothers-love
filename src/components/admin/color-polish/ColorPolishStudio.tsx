@@ -109,5 +109,3 @@ export function ColorPolishStudio() {
     </section>
   );
 }
-
-export default ColorPolishStudio;

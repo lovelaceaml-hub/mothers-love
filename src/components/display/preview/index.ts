@@ -5,7 +5,6 @@ export {
   previewDurationMs,
   previewEffects,
   previewMotion,
-  previewSound,
   previewTempo,
   snapshotExpiryDelayMs,
   snapshotHasExpired,
