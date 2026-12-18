@@ -229,7 +229,7 @@
 /* Phone is a stationary app shell. Only the recognition pane scrolls. */
 .mobileExpressions { display: none; }
 @media (max-width: 560px) {
-  .page { height: 100svh; height: 100dvh; min-height: 0; overflow: hidden; padding: env(safe-area-inset-top, 0px) 12px max(6px, env(safe-area-inset-bottom, 0px)); }
+  .page { height: calc(100svh - var(--ml-notice-h, 0px)); height: calc(100dvh - var(--ml-notice-h, 0px)); min-height: 0; overflow: hidden; padding: env(safe-area-inset-top, 0px) 12px max(6px, env(safe-area-inset-bottom, 0px)); }
   .shell { height: 100%; display: flex; flex-direction: column; min-height: 0; }
   .topbar { min-height: 40px; flex: 0 0 auto; gap: 8px; }
   .wordmark { font-size: .85rem; gap: 7px; }

@@ -4,6 +4,7 @@ import "./globals.css";
 import "@/styles/campaign-colors.css";
 import { PublicFeedFrame, PublicFeedProvider } from '@/components/feed/PublicFeedProvider';
 import { PwaBootstrap } from '@/components/pwa/PwaBootstrap';
+import { MovingNotice } from '@/components/campaign/MovingNotice';
 
 export const metadata: Metadata = {
   title: "The Words of Mother's Love",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en">
       <body>
         <PwaBootstrap />
+        <MovingNotice />
         <PublicFeedProvider>
           <PublicFeedFrame>{children}</PublicFeedFrame>
         </PublicFeedProvider>
